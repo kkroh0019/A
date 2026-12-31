@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ko"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wafer_yield_random_1000 대시보드</title><style>*{box-sizing:border-box}
+:root{--ink:#192235;--muted:#67748a;--border:#e2e6ee;--violet:#6548ec;--soft:#f0edff;--p:clamp(16px,1.8vw,32px);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;color:var(--ink);background:#f5f7fb}
+body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;font-size:14px;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:transparent;padding:9px 13px;font-weight:600;white-space:nowrap}button:hover{background:#f2f4fa}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #937dff;outline-offset:1px}
+svg{display:block;flex:none}.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flex,header,.logo,.source,.tools,.tabs,.field,.meta,.legend,.filterhead,.tabletop,.pager{display:flex;align-items:center}.grow{flex:1}.between{justify-content:space-between}.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+header{height:72px;background:white;border-bottom:1px solid var(--border);padding:0 28px;gap:24px}
+.logo{font:bold 24px Arial;letter-spacing:-1px;gap:10px;color:#171d33}
+.source{border-left:1px solid #dfe4ee;gap:9px;padding-left:24px;font-size:15px;min-width:0;font-weight:550}
+.source>.ico{color:#159571;width:20px;height:20px}#filename{max-width:34vw}
+.tag,.badge{background:#f0f2f7;border-radius:5px;padding:2px 7px;font-size:12px;font-weight:600;color:#667187;white-space:nowrap}
+.tag{background:var(--soft);color:var(--violet)}
+.primary{background:var(--violet);color:#fff;padding:11px 17px;box-shadow:0 2px 3px #4737a01a}.primary:hover{background:#5035d9}
+.icon{width:34px;height:34px;padding:0;color:#59667b;flex:none}.icon:hover{color:var(--violet)}#help .ico{width:21px;height:21px}
+.layout{display:grid;grid-template-columns:clamp(245px,19.8vw,315px) minmax(0,1fr)}
+aside{background:white;border-right:1px solid var(--border);min-height:calc(100vh - 72px);padding:25px 20px}
+h2{font-size:17px;letter-spacing:-.5px;line-height:1.6}h3{font-size:15px}
+.search{display:flex;align-items:center;border:1px solid #dfe3ed;border-radius:8px;gap:9px;padding:0 11px;color:#8994a9;background:white;height:38px}
+.search:focus-within{border-color:#8873f6}.search input{border:none;outline:none;width:100%;min-width:0;color:var(--ink);background:transparent;padding:0}.search input::placeholder{color:#9099ac}.search .ico{width:16px;height:16px}
+#fields{margin:12px -6px 0;max-height:46vh;overflow:auto}
+.field{width:100%;justify-content:start;font-size:14px;font-weight:500;gap:12px;height:39px;padding:0 7px;cursor:grab;color:#384257}
+.field .icon-handle{margin-left:auto;color:#b7bfd0;width:16px}.field:hover{background:#f6f5ff;color:var(--violet)}
+.kind{width:19px;color:#617494;font:600 14px Arial;text-align:center;flex:none}.kind.num{font:bold 18px Arial;color:#7058e7}.kind.date{color:#148676}
+hr{border:0;border-top:1px solid var(--border);margin:21px 0}
+.filterhead{gap:8px;margin-bottom:12px}.filterhead button{color:var(--violet);padding:5px 7px;font-size:13px;gap:4px}.filterhead button svg{width:16px}
+select{border:1px solid #dce1eb;border-radius:8px;appearance:none;height:39px;width:100%;padding:0 33px 0 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' stroke='%2359657c' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;overflow:hidden;text-overflow:ellipsis}
+select:hover{border-color:#b6bcd1}select:disabled{cursor:default;background-color:#f4f6fa}.filter{margin:12px 0}.filter label,.config label{font-size:14px;font-weight:600;color:#535e73;display:block;margin-bottom:6px}.filter .icon{height:24px;width:24px}.filter .icon svg{width:15px;height:15px}
+main{min-width:0;padding:var(--p);display:flex;flex-direction:column;gap:20px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 2px 4px #26375b04;min-width:0}
+.top{padding:18px var(--p) 0;gap:12px}.tools{gap:5px}.tools .rule{background:var(--border);width:1px;height:18px;margin:0 6px}
+.tabs{gap:6px}.tabs button{padding:9px 15px;color:#646f85}.tabs button.active{color:#5e42df;background:var(--soft);font-weight:700}
+.config{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) minmax(108px,.64fr) minmax(0,1fr);align-items:end;gap:12px;margin:20px var(--p) 0;padding-bottom:21px;border-bottom:1px solid var(--border)}
+.slot{min-width:0}.slot.drag select{outline:2px solid var(--violet);background-color:var(--soft)}.slot .wrap{position:relative}.wrap .kind{position:absolute;top:50%;transform:translateY(-50%);left:12px;pointer-events:none}.wrap select{padding-left:40px;font-size:14px;font-weight:500}
+#swap{margin-bottom:3px}.config.cross{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) minmax(0,1fr) minmax(106px,.65fr)}
+.charttop{margin:18px var(--p) 0;gap:12px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:-.6px;max-width:100%;overflow-wrap:anywhere}.legend{gap:8px 20px;flex-wrap:wrap;font-size:14px;color:#4b566d;max-width:100%}.legend span{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere;min-width:0}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;flex:none}
+.plot{position:relative;margin:13px var(--p) 18px;min-width:0;height:clamp(290px,36vh,490px);overflow:auto}
+.tile.large{position:fixed;inset:12px;z-index:5;display:flex;flex-direction:column;box-shadow:0 0 0 30px #20273a70;overflow:auto}.tile.large .plot{flex:1;min-height:270px}body:has(.large){overflow:hidden}
+.graph{touch-action:pan-y;cursor:crosshair}svg text{font:13px Arial,"Malgun Gothic","Noto Sans CJK KR",sans-serif;fill:#66728a}
+#tip{position:fixed;pointer-events:none;background:white;z-index:12;border:1px solid var(--border);box-shadow:0 5px 22px #28345020;border-radius:10px;padding:12px 15px;min-width:150px;max-width:300px;font-size:13px;overflow-wrap:anywhere}#tip div{display:flex;align-items:center;gap:8px;margin-top:5px}#tip strong{margin-left:auto}
+.tabletop{padding:17px var(--p);gap:12px;flex-wrap:wrap}.tabletop .search{width:205px;height:34px}
+.tablewrap{overflow:auto;border-radius:0 0 15px 15px;max-height:440px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:left;color:#374158;white-space:nowrap}
+td,th{padding:10px 18px;border-bottom:1px solid #e9ecf3;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+td:first-child,th:first-child{padding-left:var(--p)}td:last-child,th:last-child{padding-right:var(--p)}
+th{background:#f7f8fc;position:sticky;top:0;z-index:1;color:#526079;font-weight:600;border-top:1px solid #e9ecf3}
+th button{padding:0;gap:7px;font-weight:600;max-width:100%}th button .ico{width:14px;height:14px;color:#9ca7bb}th .kind{font-size:12px;width:auto}th .kind.num{font-size:15px}
+tbody tr:hover{background:#f9f9ff}.right{text-align:right}.id{color:#8a95a9;width:45px;text-align:center}
+.pager{justify-content:end;padding:12px var(--p);gap:8px}.pager select{width:104px;height:32px}.pager .small{margin:0 10px}
+.pivot td,.pivot th{text-align:right;border-right:1px solid #edf0f6}.pivot :is(td,th):first-child{text-align:left;position:sticky;left:0;background:#f8f9fd;font-weight:600;z-index:1}.pivot th:first-child{z-index:2}.pivot tfoot td,.pivot td:last-child{background:#f2f0ff;color:#533ac9;font-weight:600}
+.pivot tbody td:not(:first-child){cursor:pointer}.pivot tbody td:hover{box-shadow:inset 0 0 0 2px #c0b4ff}
+dialog{border:1px solid var(--border);border-radius:16px;padding:24px;width:min(420px,92vw);color:inherit;box-shadow:0 20px 70px #11193128}dialog::backdrop{background:#17203c52}dialog p{margin:13px 0;font-size:15px;color:#505d74;line-height:1.7}dialog .action{display:flex;width:100%;justify-content:flex-start;white-space:normal;text-align:left;padding:12px;margin-top:6px;background:#f6f7fc}dialog .action:hover{background:var(--soft);color:var(--violet)}dialog h2{overflow-wrap:anywhere}
+.empty{text-align:center;padding:36px 12px;color:var(--muted);font-size:14px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#232c42;color:white;font-size:14px;max-width:90%;border-radius:10px;padding:12px 22px;z-index:20;box-shadow:0 4px 18px #30345829}
+#cur{color:var(--violet);background:var(--soft);padding:5px 9px;max-width:100%}#cur svg{width:15px;height:15px}#dropzone{position:fixed;inset:9px;background:#f4f2ffed;display:grid;place-items:center;color:var(--violet);font-size:22px;font-weight:bold;border:3px dashed;border-radius:14px;z-index:30;pointer-events:none}
+#mobile{display:none}[hidden]{display:none!important}
+@media(max-width:1060px){.layout{grid-template-columns:222px minmax(0,1fr)}aside{padding:22px 14px}.config,.config.cross{gap:7px}.tabs button{padding:9px 10px}.wrap .kind{display:none}.wrap select{padding-left:10px}.legend{gap:12px}}
+@media(max-width:900px){.layout{display:block}aside{min-height:0;border-bottom:1px solid var(--border);border-right:none;padding:16px var(--p);display:none}aside.open{display:block}#mobile{display:flex;align-self:flex-start;gap:6px;color:#5d44d2;background:#fff;border:1px solid var(--border)}#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filter{min-width:0}.field{min-width:0}main{gap:12px}header{padding:0 16px;gap:14px}.source{padding-left:14px}.logo{font-size:21px}.top{padding-top:14px}}
+@media(max-width:650px){:root{--p:13px}header{height:auto;min-height:64px;flex-wrap:wrap;gap:9px;padding:12px 14px}.source{order:5;border:0;width:100%;padding:1px 0}#filename{max-width:72vw}.primary{padding:9px 12px}.top{flex-wrap:wrap;padding-top:12px;gap:5px}.tabs{width:100%;justify-content:space-between;gap:3px}.tabs button{flex:1;font-size:13px;padding:9px 4px;gap:4px}.tabs .ico{width:16px}.tools{margin-left:auto}.config,.config.cross{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);margin-top:4px;padding-bottom:14px;row-gap:12px}.config>:nth-child(5){grid-column:3}.charttop{margin-top:15px;display:block}.legend{margin-top:7px;font-size:13px}h1{font-size:18px}.tabletop{gap:8px}.tabletop .search{flex:1;min-width:108px}.plot{height:290px;margin-bottom:10px}.pager{gap:2px;justify-content:space-between}.pager .small{margin:0}.pager select{width:88px;font-size:13px}.search{gap:4px}.card{border-radius:12px}td,th{padding:9px 13px}.field{gap:7px}.tile.large{inset:3px}}
+:root{--bg:#f3f5fb;--p:clamp(15px,1.5vw,28px);background:var(--bg);--head:#1d2541;--soft:color-mix(in srgb,var(--violet) 10%,white)}
+body{min-height:100vh}header{gap:14px;height:66px}header .logo rect{fill:var(--violet)}
+aside{padding:20px 18px;min-height:calc(100vh - 66px)}
+.layout{grid-template-columns:clamp(235px,18.6vw,300px) minmax(0,1fr)}
+.outline{background:white;border:1px solid #dce1ed;color:#394361}.primary:hover{background:color-mix(in srgb,var(--violet) 85%,black)}
+.tabs button.active,.tag,#mobile,.kind.num,#cur,.pivot td:last-child,.pivot tfoot td,.sub{color:var(--violet)}
+.pivot td:last-child,.pivot tfoot td{background:var(--soft)}
+.sub{background:var(--soft);height:36px}.sub:hover{background:color-mix(in srgb,var(--violet) 15%,white)}
+.heading{gap:10px}.heading input{background:none;border:1px solid transparent;font-size:24px;font-weight:750;letter-spacing:-.8px;flex:1;min-width:0;color:var(--head);padding:4px 6px;border-radius:7px}
+.heading input:hover,.heading input:focus{background:white;border-color:var(--border);color:var(--ink)}
+main{gap:15px}#editor .top{padding-top:12px}#editor .config{margin-top:11px;padding-bottom:16px;border:none}
+#filterbar,#filters,.filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#filterbar{padding:13px var(--p)}#filters:empty{display:none}#filters{gap:12px 20px}.filter{margin:0;gap:8px;position:relative}.filter label{margin:0;max-width:160px}.filter select,.filter input{width:clamp(120px,11vw,205px);height:36px}.filter .icon{order:3;position:absolute;right:-3px;top:-7px;border:1px solid var(--border);border-radius:50%;width:17px;height:17px;background:white}
+.filter .icon svg{width:12px;height:12px}.filter>div{position:static}#clear{margin-left:auto}#fields{max-height:40vh}
+.sizer{display:grid;grid-template-columns:32px 1fr 56px;gap:16px 8px;margin:18px 0 12px;font-size:14px;align-items:center}
+.sizer output{color:var(--violet);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--violet);width:100%;min-width:0;cursor:pointer}
+.sizes{display:flex;gap:6px}.sizes button{padding:5px;flex:1;background:#f5f6fa;color:#44506b;font-size:15px}.sizes button.on{background:var(--soft);color:var(--violet)}
+#board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.tile{grid-column:span var(--span);position:relative;height:var(--height);display:flex;flex-direction:column;min-width:0;padding:15px 18px 18px;gap:9px;min-height:min-content}
+.tile.selected{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.tile .plot{height:auto;flex:1;min-height:135px;margin:0;overscroll-behavior:contain;overflow:auto}
+.tile .charttop{margin:0;gap:5px;flex-wrap:nowrap}.charttop h2{font-size:18px;letter-spacing:-.5px;overflow-wrap:anywhere}
+.tile .legend{gap:6px 14px;margin:0;min-height:22px}.legend:empty{display:none}
+.tile .tools{gap:0}.tile .icon{width:29px;height:29px}.tile .ico{width:16px;height:16px}
+.legend label{display:flex;gap:7px;align-items:center;font-size:14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.swatch{position:relative;flex:none;width:14px;height:14px;border-radius:50%;outline:1px solid #2127441c;outline-offset:2px}
+.swatch input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:pointer}
+.swatch:hover,.swatch:focus-within{outline:2px solid var(--violet)}
+.grip{display:block;position:absolute;bottom:3px;right:3px;width:23px;height:23px;padding:0;border-radius:0;touch-action:none;cursor:nwse-resize;background:linear-gradient(135deg,transparent 52%,#98a1b6 52% 57%,transparent 57% 66%,#98a1b6 66% 71%,transparent 71%)}
+.grip:hover{background-color:var(--soft)}.large .grip{display:none}.tile.large{height:auto}
+.tile:not(.large) .charttop h2[role=button]{cursor:pointer}.tile .charttop h2[role=button]:hover{color:var(--violet)}
+.palette{display:flex;gap:7px;margin-left:auto}.palette b{width:23px;height:23px;border-radius:50%}
+.themeopt{display:flex;justify-content:space-between;align-items:center;width:100%;margin:5px 0;border:1px solid var(--border);padding:10px 12px}
+.themeopt.chosen{border-color:var(--violet);background:var(--soft)}
+.tone{display:flex;align-items:center;justify-content:space-between;margin:12px 0;font-size:15px}.tone input{width:64px;height:32px;border:1px solid var(--border);background:white;border-radius:6px;cursor:pointer}
+.viewer{max-width:2200px;margin:auto;padding:clamp(16px,2.3vw,44px);gap:18px}
+.viewer h1{font-size:clamp(23px,2vw,34px);color:var(--head);line-height:1.4;font-weight:750}
+.viewer h1::before{content:"";display:inline-block;width:6px;height:1em;border-radius:2px;background:var(--violet);margin-right:13px;vertical-align:-.09em}
+.viewer .tile{padding:20px 22px;gap:12px}.viewer .legend{gap:7px 20px}
+.viewer .pivot tbody td{cursor:default}.viewer .pivot tbody td:hover{box-shadow:none}
+.viewer .charttop h2{font-size:19px}.viewer .graph{cursor:default}
+.viewer #filterbar{padding:14px 20px}.viewer #board{gap:18px}
+input[type=checkbox]{accent-color:var(--violet);width:16px;height:16px;vertical-align:-2px}
+@media(max-width:1100px){.tile{padding:13px}.tile .charttop h2{font-size:16px}.tile .tools .icon{width:25px}.tile .charttop{flex-wrap:wrap}.layout{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:900px){.layout{display:block}aside{min-height:0}header{gap:8px}#filename{max-width:18vw}#filters{display:flex}.heading input{font-size:20px}.viewer .tile{padding:14px}}
+@media(max-width:740px){.tile{grid-column:span 12}.heading{flex-wrap:wrap}.heading input{flex-basis:100%}header{flex-wrap:wrap;height:auto;padding:11px 13px}.source{order:5;width:100%;border:0;padding:0}#filename{max-width:70vw}.logo{font-size:19px}.logo svg{width:26px}header button{padding:8px!important;font-size:13px;gap:5px}.filter select{min-width:125px}.filter label{max-width:100px}.tile .plot{min-height:155px}.viewer{padding:12px}#filterbar{padding:12px}.sizer,.sizes{max-width:390px}}
+.filter .flex{position:static}.filter label{margin:0}.filter .icon{right:-7px;top:-6px}
+.tile .charttop,.tile .legend{flex-shrink:0}
+.tile.large{align-self:stretch}
+@media(min-width:901px){#sidebar{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}}
+.tile{min-height:0;overflow:hidden}.tile .legend{max-height:22%;overflow:auto;padding:3px}.tile .plot{min-height:90px}.tile .charttop{max-height:26%;overflow:auto}.tile.large{overflow:auto}
+#surface{display:block;overflow:auto;min-width:0;max-width:100%;width:100%;scrollbar-gutter:auto;overscroll-behavior-x:contain}
+#board,.viewer #board{display:block;position:relative;margin:0 auto;transform-origin:top left;isolation:isolate}
+main:not(.viewer) #board{background-image:radial-gradient(#68779836 .9px,transparent 1px);background-size:10px 10px;border-radius:12px}
+.viewer #surface{overflow:hidden}.viewer{max-width:none}
+#board .tile:not(.large){position:absolute;left:var(--left);top:var(--top);width:var(--width);height:var(--height)}
+.tile{container-type:inline-size;padding:14px 16px;gap:9px}
+#board .tile.selected{border:1px solid var(--violet);box-shadow:inset 0 0 0 1px var(--violet)}
+.tile.moving{z-index:3;box-shadow:0 8px 24px #1f305922!important;user-select:none}
+.tile.moving::after{content:attr(data-measure);position:absolute;bottom:14px;right:14px;font:600 13px/1.4 Arial;background:#172238;color:white;border-radius:6px;padding:6px 11px;pointer-events:none}
+#board .tile .charttop{height:29px;min-height:29px;flex-wrap:nowrap;overflow:visible;gap:6px}
+#board .charttop h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.tile .tools{gap:2px}
+main:not(.viewer) .tile:not(.large) .charttop{cursor:grab;touch-action:none;user-select:none}
+main:not(.viewer) .tile .charttop::before{content:'';width:10px;height:16px;background:radial-gradient(#a7afc3 1.25px,transparent 1.5px) 0 0/5px 5px;flex:none;margin-right:2px}
+main:not(.viewer) .tile.moving .charttop{cursor:grabbing}
+#board .tile .icon-more{stroke-width:4}.configureButton{color:var(--violet);font-size:13px;gap:5px;padding:4px 8px;background:var(--soft);height:28px}
+.axisStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:1px 0 2px;flex:none}
+.axisCell{display:flex;align-items:center;min-width:0;padding-left:8px;gap:4px;background:#f7f8fc;border:1px solid #e5e9f1;border-radius:6px;color:#63708a;font-size:13px;white-space:nowrap;font-weight:500}
+.axisCell select{height:32px;background-position:right 5px center;background-size:14px;border:0;background-color:transparent;padding:0 21px 0 2px;font-size:14px;color:#202b42;min-width:0;font-weight:500}
+.axisCell:hover,.axisCell.drag{border-color:var(--violet);background:var(--soft)}
+.edge{position:absolute;touch-action:none;z-index:2}
+.edge-n,.edge-s{height:7px;left:14px;right:14px}.edge-n{top:0}.edge-s{bottom:0}
+.edge-e,.edge-w{width:7px;top:14px;bottom:14px}.edge-e{right:0}.edge-w{left:0}
+.edge-nw,.edge-ne,.edge-se,.edge-sw{width:16px;height:16px}.edge-nw{top:0;left:0}.edge-ne{top:0;right:0}.edge-sw{bottom:0;left:0}.edge-se{bottom:2px;right:2px;width:19px;height:19px;background:linear-gradient(135deg,transparent 40%,#aab4cb 41% 47%,transparent 48% 58%,#aab4cb 59% 65%,transparent 66%)}
+.large .edge{display:none}.tile.large{z-index:8}
+#sidebar #fields{max-height:min(36vh,340px)}
+#choose{margin:14px 0 12px}
+.geom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.geom label{font-size:13px;color:#5b667f;min-width:0;display:block}
+.geom input,.boardbar input[type=number]{background:white;color:#25324a;border:1px solid var(--border);border-radius:7px;height:34px;padding:0 8px;min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.geom input{margin-top:4px}.boardbar input[type=number]{width:80px}
+.boardbar{gap:8px;flex-wrap:wrap;font-size:14px;color:#526078;margin:-4px 0}
+.boardbar label{display:flex;align-items:center;gap:7px}.boardbar button{color:inherit;padding:6px 10px}
+.boardbar .icon{background:#ffffff8a}.boardbar button:hover{background:white;color:var(--violet)}
+.tabchoice{display:flex;flex-wrap:wrap;gap:4px;margin:15px 0}.tabchoice button{font-size:14px;padding:8px;gap:4px}.tabchoice .chosen{background:var(--soft);color:var(--violet)}
+#configure label{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px}#configure select{width:75%;margin-left:auto}
+#configure .toggleLegend{float:right}
+#board .tile .legend{flex-wrap:nowrap;max-height:46px;min-height:0;overflow:auto;white-space:nowrap;flex:none}
+#board .tile .legend label,#board .tile .legend span{flex:none}
+#board .tile .legend:empty{display:none}
+#board .tile .plot{flex:1;min-height:0}
+@container (max-width:500px){.axisStrip{grid-template-columns:1fr 1fr;gap:5px}.axisCell select{height:28px}.charttop h2{font-size:16px!important}}
+@container (max-width:310px){.configureButton svg{display:none}.tile .tools .icon{width:23px}.axisCell{font-size:12px;padding-left:4px;gap:1px}.axisCell select{font-size:13px}}
+.tile.short .axisStrip{display:none}
+#board .tile.short{padding:10px;gap:5px}
+@media(max-width:900px){.geom{max-width:410px}.boardbar{gap:4px}.boardbar .grow{display:none}}
+.layout.collapsed{grid-template-columns:minmax(0,1fr)}
+.layout.collapsed #sidebar,#mobile{display:none!important}
+#fold{padding:7px 10px;font-size:14px}
+.layout:not(.collapsed) #sidebar{display:block}
+.viewer{padding:clamp(12px,1.35vw,24px);margin:0;width:100%}
+.viewer #board{margin:0}
+.viewer #board .tile:not(.large){left:var(--x-fit);width:var(--w-fit)}
+@media(max-width:1080px){#fold span{display:none}header{gap:7px;padding:0 14px}}
+@media(max-width:740px){header{padding:9px 12px}.logo{font-size:17px}#fold{padding:6px!important}}
+.livebar{display:flex;gap:16px;align-items:center;justify-content:flex-end;color:var(--head);font-size:14px;flex-wrap:wrap}
+.livebar button{background:white;color:var(--violet);border:1px solid var(--border)}
+#syncState{background:#e8f9f3;color:#116b52;white-space:normal}
+.problem,#syncState.problem{color:#a83223;background:#fff1f0;border-radius:6px;padding:6px 10px}
+.full{width:100%;margin-top:10px;height:42px}.visit{display:block;color:var(--violet);padding:12px 0;font-weight:600}
+#content{overflow-wrap:anywhere}#content .label{display:block;margin:16px 0;font-weight:600;font-size:14px}
+header{gap:10px}#web{color:var(--violet)}
+@media(max-width:940px){header{height:auto;min-height:66px;flex-wrap:wrap;padding:10px}.source{order:5;width:100%;border-left:none;padding:0}}
+dialog:has(#scope){width:min(490px,95vw);max-height:94vh;overflow:auto}
+#scope{display:block;width:100%;padding:9px;margin-top:7px;border:1px solid var(--border);border-radius:8px;background:white}
+#content .pairlist,#content .pairbuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairlist div{background:var(--soft);color:var(--violet);padding:11px 14px;border-radius:9px;font-size:15px}
+.pairlist span{display:block;font-size:13px;color:var(--muted)}
+#pairStatus{padding:10px;margin:12px 0;font-size:14px;border-radius:8px}
+.saved{background:#e3f8ef;color:#125842}#content summary{cursor:pointer;color:var(--violet);font-size:14px;font-weight:600}
+.livebar.awaiting{background:white;border:1px solid var(--border);color:var(--ink);align-self:center;width:min(540px,96%);margin-top:13vh;padding:36px;justify-content:center;border-radius:18px;box-shadow:0 12px 42px #1620520c}
+.awaiting:before{content:"대시보드에 CSV 연결";font-size:21px;font-weight:700}
+.awaiting #liveNote{width:100%;font-size:15px;text-align:center;line-height:1.8;word-break:keep-all}
+.awaiting button{min-width:130px;padding:12px 20px}
+.livebar button[hidden]{display:none}.livebar #connect{background:var(--violet);color:white}
+.multiButton{background:var(--soft);color:var(--violet);font-size:13px;padding:8px 10px}
+.multiDialog textarea{width:100%;height:190px;resize:vertical;border:1px solid #ced4e3;border-radius:8px;padding:12px;font-family:inherit;font-size:15px;line-height:1.6;color:#23334c}
+.multiDialog textarea:focus{outline:2px solid var(--violet)}.multiDialog h2{overflow-wrap:anywhere}
+dialog:has(#configure){width:min(498px,94vw);max-height:92vh;overflow:auto}
+#configure .hierarchy{background:#f7f8fc;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+#configure .hierarchy>.flex{gap:5px}
+#configure .hierarchy>.between select{width:124px;height:32px;color:var(--violet);font-weight:600}
+#configure .level{margin-top:7px}
+#configure .level select{min-width:0;flex:1;margin:0;height:34px}
+#configure .level button{padding:6px 9px;background:white;border:1px solid var(--border)}
+#configure .level button:hover{color:var(--violet)}
+#configure+.action{background:var(--violet);color:white;justify-content:center;margin-top:15px}
+.axisStrip.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.axisStrip.cols5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container(max-width:620px){.axisStrip.cols5{grid-template-columns:repeat(6,minmax(0,1fr))}.cols5 .axisCell{grid-column:span 2}.cols5 .axisCell:nth-child(n+4){grid-column:span 3}}
+@container(max-width:380px){.axisStrip.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3 .axisCell:last-child{grid-column:span 2}}
+.scatter circle:hover{fill-opacity:1;stroke:#293759;stroke-width:1.5px}
+.levels thead{position:sticky;top:0;z-index:3}
+.levels thead th,.levels tbody th,.levels :is(th,td):first-child{position:static}
+.levels thead th:not(.rowHead){text-align:center;background:var(--soft);color:var(--violet)}
+.levels th small{display:block;font-weight:500;color:#6b7691;margin-top:3px}
+.levels tbody th,.levels .rowHead{text-align:left;vertical-align:middle;background:#f7f8fc}
+.levels tbody td:first-child{font-weight:400;text-align:right;background:inherit}
+.levels tbody td[data-i]{text-align:right;cursor:pointer}
+.levels tbody tr:hover td{background:var(--soft)}
+.levels th,.levels td{border-bottom:1px solid #e3e7f1}
+.levels tfoot td:first-child{background:var(--soft)}
+#liveNote{flex:1 1 285px;overflow-wrap:anywhere}
+.livebar{gap:8px 12px;padding:8px 12px;background:white;border:1px solid var(--border);border-radius:12px;color:#485570}
+.livebar.awaiting #liveNote{flex-basis:100%}
+.livebar #permitCSV{background:var(--violet);color:white}
+#content .saveOption{display:flex;gap:9px;margin:9px 0;align-items:flex-start;font-size:14px}
+.saveOption input{flex:none;margin-top:4px;accent-color:var(--violet)}
+.saveOption small{display:block;color:#596881;font-size:13px;margin-top:2px}
+</style></head>
+<body><main class="viewer"><h1 id="boardTitle"></h1><div id="connection" class="livebar"><span id="liveNote" role="status">데이터 연결 중…</span><button id="permitCSV" hidden>연결 허용</button><button id="connect" hidden>CSV 자동 연결</button><button id="manualCSV" hidden>CSV 직접 선택</button><input id="csvFile" type="file" accept=".csv,.txt,.tsv" hidden><button id="retry">새로고침</button></div><section id="filterbar" class="card" hidden><div id="filters"></div><button id="clear" class="icon" title="필터 초기화" aria-label="필터 초기화"></button></section><div id="surface"><div id="board"></div></div></main><div id="tip" hidden></div>
+<script id="data" type="application/json">{"paperWidth":1475,"name":"wafer_yield_random_1000 대시보드","heads":["step_seq","yield","out_time"],"kinds":["text","num","date"],"theme":{"name":"바이올렛","accent":"#6548ec","bg":"#f3f5fb","palette":["#674af1","#0bb4ad","#ff9545","#3777ea","#e45890","#8c6ac4","#80a02b","#b97351","#d3ab13","#3492a7","#e35448","#435379"]},"rows":[["eds_p","95.88","2026-12-10 06:42:39"],["eds_p","14.80","2026-12-08 18:40:57"],["eds_c","11.59","2026-12-01 17:05:10"],["eds_c","57.81","2026-12-10 11:26:51"],["eds_c","65.09","2026-12-25 01:54:08"],["eds_p","67.78","2026-12-03 23:44:56"],["eds_p","74.83","2026-12-19 09:46:28"],["eds_p","72.70","2026-12-20 02:02:00"],["eds_p","94.53","2026-12-26 03:24:08"],["eds_p","71.56","2026-12-25 19:59:53"],["eds_c","63.76","2026-12-16 16:42:01"],["eds_c","75.14","2026-12-23 21:43:37"],["eds_c","46.09","2026-12-23 15:48:24"],["eds_c","54.74","2026-12-25 22:20:22"],["eds_c","59.97","2026-12-13 11:35:04"],["eds_p","69.59","2026-12-26 23:23:19"],["eds_p","81.04","2026-12-25 16:39:17"],["eds_p","68.86","2026-12-13 13:36:22"],["eds_p","81.04","2026-12-17 02:18:14"],["eds_p","32.58","2026-12-18 03:26:41"],["eds_p","56.22","2026-12-15 15:12:29"],["eds_c","14.69","2026-12-20 16:07:35"],["eds_c","90.30","2026-12-18 20:04:39"],["eds_p","58.74","2026-12-19 22:14:39"],["eds_p","77.83","2026-12-05 09:16:03"],["eds_c","64.00","2026-12-22 06:57:34"],["eds_p","36.58","2026-12-25 03:45:51"],["eds_c","69.62","2026-12-17 15:20:20"],["eds_c","75.85","2026-12-20 16:35:29"],["eds_p","38.54","2026-12-26 18:08:36"],["eds_p","77.78","2026-12-21 03:29:28"],["eds_p","14.49","2026-12-27 03:40:33"],["eds_p","78.99","2026-12-03 12:28:16"],["eds_c","7.80","2026-12-05 18:13:45"],["eds_c","52.89","2026-12-14 08:54:53"],["eds_c","25.68","2026-12-10 17:44:32"],["eds_p","64.96","2026-12-09 01:35:17"],["eds_p","1.55","2026-12-16 00:17:55"],["eds_p","19.44","2026-12-28 00:10:02"],["eds_c","51.34","2026-12-06 01:25:22"],["eds_c","90.82","2026-12-25 09:33:23"],["eds_c","45.89","2026-12-17 06:38:37"],["eds_c","94.58","2026-12-16 02:16:01"],["eds_c","22.12","2026-12-19 14:37:53"],["eds_p","62.55","2026-12-11 08:51:39"],["eds_c","19.31","2026-12-18 13:06:43"],["eds_c","81.19","2026-12-27 07:24:47"],["eds_c","46.67","2026-12-21 04:02:34"],["eds_p","1.43","2026-12-04 10:07:51"],["eds_p","43.39","2026-12-23 20:44:18"],["eds_p","23.28","2026-12-23 21:57:39"],["eds_c","31.67","2026-12-02 19:22:04"],["eds_c","44.98","2026-12-14 04:07:40"],["eds_c","42.62","2026-12-21 01:30:53"],["eds_c","43.24","2026-12-30 11:26:49"],["eds_p","57.86","2026-12-02 19:08:11"],["eds_p","47.60","2026-12-09 08:09:56"],["eds_p","53.46","2026-12-24 23:27:56"],["eds_c","63.78","2026-12-04 19:45:01"],["eds_p","14.73","2026-12-23 11:44:28"],["eds_p","27.45","2026-12-30 02:43:04"],["eds_c","74.28","2026-12-10 22:53:04"],["eds_p","87.26","2026-12-26 02:10:22"],["eds_p","76.80","2026-12-07 17:15:31"],["eds_p","92.38","2026-12-17 02:39:11"],["eds_p","33.71","2026-12-02 10:35:20"],["eds_p","70.53","2026-12-20 16:59:20"],["eds_p","59.81","2026-12-24 02:41:46"],["eds_c","58.27","2026-12-11 09:49:08"],["eds_p","29.58","2026-12-18 03:52:28"],["eds_c","13.80","2026-12-20 20:52:42"],["eds_p","8.94","2026-12-19 00:12:29"],["eds_p","44.68","2026-12-15 01:14:29"],["eds_p","65.51","2026-12-16 18:28:46"],["eds_p","82.99","2026-12-03 05:55:12"],["eds_p","4.59","2026-12-12 19:39:48"],["eds_p","85.76","2026-12-07 03:27:11"],["eds_p","9.19","2026-12-16 21:16:20"],["eds_c","27.74","2026-12-24 11:01:24"],["eds_c","11.59","2026-12-13 05:45:52"],["eds_p","64.43","2026-12-08 18:24:41"],["eds_c","42.35","2026-12-21 13:10:00"],["eds_c","43.97","2026-12-10 10:22:44"],["eds_p","7.84","2026-12-29 01:42:58"],["eds_p","96.36","2026-12-13 18:57:12"],["eds_c","8.48","2026-12-04 08:37:39"],["eds_c","20.82","2026-12-07 01:33:11"],["eds_p","39.47","2026-12-25 13:18:27"],["eds_p","48.32","2026-12-14 07:29:02"],["eds_c","78.75","2026-12-27 23:51:35"],["eds_p","58.64","2026-12-09 16:20:52"],["eds_p","63.52","2026-12-15 21:57:51"],["eds_p","58.28","2026-12-15 02:38:31"],["eds_c","29.80","2026-12-02 09:32:07"],["eds_c","81.48","2026-12-30 03:03:49"],["eds_p","69.51","2026-12-25 23:59:27"],["eds_p","14.54","2026-12-06 06:40:43"],["eds_c","41.07","2026-12-26 05:37:18"],["eds_c","27.14","2026-12-18 13:33:56"],["eds_p","53.02","2026-12-13 03:09:01"],["eds_p","89.57","2026-12-15 22:30:06"],["eds_p","61.28","2026-12-03 12:33:27"],["eds_p","34.48","2026-12-07 02:23:42"],["eds_p","90.36","2026-12-18 12:27:32"],["eds_p","33.86","2026-12-27 23:23:42"],["eds_c","34.25","2026-12-08 18:56:17"],["eds_c","23.41","2026-12-19 08:42:28"],["eds_c","25.38","2026-12-18 00:17:41"],["eds_c","44.82","2026-12-30 19:31:57"],["eds_p","72.47","2026-12-03 17:34:58"],["eds_p","85.05","2026-12-07 00:51:27"],["eds_p","57.65","2026-12-06 15:55:05"],["eds_p","30.37","2026-12-16 22:13:56"],["eds_p","43.05","2026-12-10 11:00:40"],["eds_p","47.81","2026-12-26 04:48:21"],["eds_c","43.15","2026-12-09 03:54:56"],["eds_c","24.43","2026-12-19 22:18:21"],["eds_p","14.91","2026-12-16 19:16:07"],["eds_p","97.07","2026-12-08 20:41:36"],["eds_c","75.78","2026-12-23 16:03:50"],["eds_p","70.89","2026-12-26 07:59:58"],["eds_p","13.74","2026-12-25 06:15:27"],["eds_c","79.65","2026-12-24 09:54:14"],["eds_p","56.74","2026-12-23 09:46:06"],["eds_p","21.14","2026-12-08 07:47:22"],["eds_p","93.98","2026-12-25 05:51:59"],["eds_c","21.83","2026-12-05 12:20:58"],["eds_c","54.31","2026-12-05 04:03:45"],["eds_c","81.36","2026-12-06 18:56:04"],["eds_c","55.93","2026-12-19 02:54:59"],["eds_c","80.70","2026-12-29 09:00:46"],["eds_c","63.23","2026-12-06 06:09:09"],["eds_c","48.63","2026-12-16 06:30:52"],["eds_p","27.27","2026-12-16 20:20:55"],["eds_p","84.83","2026-12-08 22:39:35"],["eds_c","70.89","2026-12-07 16:41:24"],["eds_c","86.50","2026-12-28 06:38:49"],["eds_p","62.09","2026-12-22 22:11:03"],["eds_p","65.23","2026-12-19 17:51:50"],["eds_c","16.64","2026-12-25 18:15:17"],["eds_c","98.44","2026-12-06 05:34:34"],["eds_c","56.58","2026-12-01 21:04:08"],["eds_c","6.40","2026-12-10 09:31:36"],["eds_c","97.47","2026-12-01 10:37:55"],["eds_p","92.57","2026-12-06 16:26:04"],["eds_p","80.58","2026-12-29 04:23:55"],["eds_c","63.20","2026-12-03 16:22:42"],["eds_c","61.11","2026-12-19 03:54:13"],["eds_p","29.62","2026-12-10 07:00:42"],["eds_c","55.57","2026-12-07 01:27:49"],["eds_c","25.70","2026-12-28 15:52:13"],["eds_p","23.89","2026-12-06 20:02:15"],["eds_c","5.01","2026-12-14 17:24:20"],["eds_p","37.98","2026-12-06 22:46:06"],["eds_c","5.07","2026-12-27 18:40:05"],["eds_p","86.99","2026-12-20 23:28:09"],["eds_c","82.45","2026-12-14 12:58:54"],["eds_c","37.25","2026-12-05 18:36:00"],["eds_p","56.75","2026-12-23 00:30:58"],["eds_c","11.35","2026-12-19 21:19:31"],["eds_p","93.42","2026-12-12 20:55:28"],["eds_c","31.19","2026-12-04 03:24:07"],["eds_p","17.25","2026-12-08 21:32:02"],["eds_c","83.96","2026-12-03 23:48:01"],["eds_c","62.48","2026-12-17 14:58:18"],["eds_c","83.24","2026-12-06 17:10:10"],["eds_p","67.63","2026-12-08 05:57:10"],["eds_c","84.56","2026-12-07 03:38:00"],["eds_c","50.70","2026-12-04 01:50:53"],["eds_p","90.10","2026-12-08 18:15:25"],["eds_c","93.32","2026-12-22 06:32:09"],["eds_p","38.02","2026-12-11 15:31:12"],["eds_c","80.64","2026-12-10 11:36:27"],["eds_c","58.64","2026-12-22 17:13:04"],["eds_p","6.81","2026-12-12 23:41:04"],["eds_c","49.27","2026-12-24 01:17:20"],["eds_c","42.75","2026-12-03 23:52:10"],["eds_p","95.98","2026-12-10 07:21:20"],["eds_p","15.47","2026-12-27 00:36:01"],["eds_c","73.17","2026-12-15 20:41:48"],["eds_p","87.61","2026-12-22 14:13:40"],["eds_c","48.01","2026-12-01 07:41:15"],["eds_p","42.92","2026-12-08 14:47:45"],["eds_c","93.14","2026-12-02 06:05:33"],["eds_p","54.10","2026-12-22 07:34:14"],["eds_c","38.80","2026-12-15 16:15:39"],["eds_c","7.69","2026-12-17 16:47:15"],["eds_p","24.36","2026-12-29 15:05:45"],["eds_p","90.40","2026-12-04 19:46:04"],["eds_c","90.35","2026-12-13 01:38:17"],["eds_c","40.53","2026-12-05 17:28:24"],["eds_p","27.72","2026-12-03 12:27:53"],["eds_c","64.87","2026-12-17 19:24:33"],["eds_c","52.05","2026-12-01 09:51:53"],["eds_c","20.33","2026-12-06 07:07:24"],["eds_p","71.23","2026-12-03 05:24:46"],["eds_c","50.84","2026-12-08 21:23:45"],["eds_p","35.19","2026-12-20 05:31:32"],["eds_p","42.34","2026-12-15 17:56:39"],["eds_c","99.99","2026-12-19 18:37:20"],["eds_c","81.62","2026-12-11 07:12:57"],["eds_c","65.34","2026-12-23 01:16:10"],["eds_c","96.30","2026-12-07 09:04:15"],["eds_c","26.02","2026-12-05 13:36:17"],["eds_p","85.95","2026-12-18 12:42:37"],["eds_c","72.91","2026-12-03 14:41:27"],["eds_p","57.07","2026-12-10 00:29:26"],["eds_p","92.55","2026-12-01 02:01:29"],["eds_p","29.29","2026-12-19 12:48:50"],["eds_c","43.92","2026-12-29 04:49:20"],["eds_p","1.34","2026-12-21 09:56:39"],["eds_c","84.87","2026-12-06 23:26:21"],["eds_p","17.41","2026-12-16 13:40:35"],["eds_c","16.63","2026-12-17 14:36:56"],["eds_p","74.30","2026-12-20 09:12:25"],["eds_c","54.15","2026-12-20 23:06:21"],["eds_c","56.77","2026-12-16 12:06:32"],["eds_c","30.44","2026-12-15 22:11:31"],["eds_p","15.28","2026-12-04 12:43:15"],["eds_c","15.93","2026-12-06 17:58:22"],["eds_c","15.54","2026-12-24 04:34:16"],["eds_c","69.67","2026-12-03 02:23:28"],["eds_c","36.29","2026-12-06 17:24:05"],["eds_p","91.32","2026-12-28 22:19:40"],["eds_p","70.54","2026-12-26 15:21:20"],["eds_c","16.55","2026-12-07 13:06:47"],["eds_p","94.46","2026-12-16 04:03:08"],["eds_p","70.96","2026-12-08 14:04:13"],["eds_c","17.10","2026-12-17 08:18:21"],["eds_c","98.11","2026-12-09 15:50:17"],["eds_c","87.07","2026-12-02 00:32:59"],["eds_p","39.59","2026-12-27 08:33:14"],["eds_p","24.98","2026-12-07 18:17:50"],["eds_c","61.37","2026-12-05 21:02:00"],["eds_c","60.30","2026-12-24 09:15:56"],["eds_p","83.44","2026-12-29 18:11:39"],["eds_p","16.08","2026-12-23 16:44:09"],["eds_c","85.19","2026-12-29 07:25:22"],["eds_c","37.38","2026-12-28 02:02:10"],["eds_c","38.51","2026-12-27 13:52:16"],["eds_p","74.66","2026-12-04 09:09:34"],["eds_c","2.21","2026-12-03 18:38:50"],["eds_c","97.15","2026-12-18 19:19:55"],["eds_c","97.61","2026-12-16 17:51:32"],["eds_p","85.38","2026-12-28 03:22:46"],["eds_p","76.27","2026-12-05 10:33:06"],["eds_p","16.90","2026-12-04 07:42:20"],["eds_c","18.85","2026-12-09 13:54:55"],["eds_c","36.08","2026-12-14 08:56:09"],["eds_c","65.88","2026-12-01 23:34:43"],["eds_p","16.23","2026-12-11 13:46:28"],["eds_p","24.67","2026-12-18 05:10:50"],["eds_p","11.69","2026-12-03 06:53:26"],["eds_c","25.63","2026-12-11 10:25:13"],["eds_p","38.85","2026-12-03 15:06:35"],["eds_c","84.17","2026-12-21 18:32:56"],["eds_p","3.91","2026-12-05 06:46:32"],["eds_p","57.23","2026-12-20 16:54:40"],["eds_c","68.16","2026-12-09 20:32:32"],["eds_c","56.72","2026-12-12 04:11:01"],["eds_c","96.75","2026-12-27 20:12:39"],["eds_c","53.00","2026-12-05 03:44:27"],["eds_p","55.40","2026-12-18 16:45:12"],["eds_c","26.40","2026-12-01 12:31:33"],["eds_c","98.28","2026-12-16 14:16:43"],["eds_p","49.60","2026-12-28 07:46:54"],["eds_c","47.66","2026-12-18 17:31:21"],["eds_p","56.22","2026-12-25 08:52:16"],["eds_c","5.26","2026-12-07 10:47:24"],["eds_p","16.26","2026-12-03 05:23:18"],["eds_c","2.35","2026-12-29 10:02:10"],["eds_c","76.44","2026-12-24 17:19:30"],["eds_p","75.76","2026-12-10 05:42:19"],["eds_c","50.75","2026-12-23 11:32:33"],["eds_p","63.90","2026-12-30 10:31:12"],["eds_p","21.12","2026-12-01 08:24:43"],["eds_c","5.78","2026-12-29 11:16:22"],["eds_c","35.92","2026-12-21 03:53:39"],["eds_p","12.11","2026-12-01 19:15:27"],["eds_c","24.29","2026-12-29 14:26:31"],["eds_p","46.95","2026-12-11 07:18:08"],["eds_c","7.25","2026-12-06 19:17:37"],["eds_p","26.36","2026-12-24 15:41:12"],["eds_c","0.94","2026-12-21 20:20:22"],["eds_p","73.51","2026-12-05 22:23:59"],["eds_p","43.33","2026-12-23 15:07:34"],["eds_p","54.00","2026-12-18 05:29:49"],["eds_p","90.93","2026-12-18 14:09:32"],["eds_p","33.49","2026-12-21 15:34:04"],["eds_p","85.49","2026-12-26 00:32:48"],["eds_c","56.32","2026-12-14 16:02:32"],["eds_p","16.52","2026-12-23 14:28:03"],["eds_c","56.09","2026-12-23 18:47:21"],["eds_c","64.95","2026-12-06 03:21:07"],["eds_c","60.76","2026-12-14 15:04:06"],["eds_c","74.08","2026-12-01 10:34:58"],["eds_c","59.44","2026-12-02 21:23:23"],["eds_c","76.38","2026-12-19 03:14:26"],["eds_c","74.39","2026-12-02 22:13:23"],["eds_c","19.08","2026-12-09 21:22:34"],["eds_p","52.26","2026-12-04 15:15:57"],["eds_p","34.59","2026-12-02 22:56:37"],["eds_c","18.63","2026-12-09 12:20:36"],["eds_c","80.60","2026-12-14 16:50:46"],["eds_c","52.02","2026-12-22 10:15:37"],["eds_c","10.08","2026-12-17 18:28:15"],["eds_p","44.78","2026-12-04 19:59:47"],["eds_p","29.00","2026-12-13 16:37:44"],["eds_p","68.37","2026-12-12 00:54:41"],["eds_p","60.81","2026-12-14 05:43:36"],["eds_p","71.96","2026-12-06 09:50:05"],["eds_c","4.37","2026-12-06 00:59:12"],["eds_c","70.76","2026-12-05 02:20:07"],["eds_c","68.73","2026-12-11 07:41:50"],["eds_c","2.14","2026-12-30 10:11:28"],["eds_p","9.11","2026-12-14 01:40:55"],["eds_p","2.79","2026-12-04 01:30:48"],["eds_c","78.58","2026-12-26 06:00:13"],["eds_c","84.35","2026-12-11 01:18:14"],["eds_c","30.37","2026-12-10 05:49:48"],["eds_c","92.56","2026-12-26 03:47:26"],["eds_p","69.77","2026-12-17 22:21:42"],["eds_c","8.29","2026-12-27 01:11:54"],["eds_c","8.21","2026-12-18 23:23:27"],["eds_c","17.63","2026-12-11 20:27:06"],["eds_p","61.24","2026-12-30 12:02:10"],["eds_c","80.60","2026-12-21 21:03:04"],["eds_c","84.91","2026-12-18 07:22:49"],["eds_p","15.22","2026-12-14 21:30:50"],["eds_p","69.18","2026-12-14 12:35:35"],["eds_p","9.02","2026-12-02 08:18:04"],["eds_c","66.06","2026-12-16 14:40:57"],["eds_c","59.42","2026-12-30 13:04:55"],["eds_p","36.67","2026-12-10 04:13:52"],["eds_p","74.06","2026-12-15 04:54:47"],["eds_c","74.84","2026-12-22 03:25:31"],["eds_p","77.78","2026-12-25 22:31:52"],["eds_p","50.02","2026-12-17 06:34:07"],["eds_p","78.39","2026-12-04 15:56:25"],["eds_c","81.19","2026-12-05 22:54:30"],["eds_c","65.19","2026-12-17 14:55:24"],["eds_c","1.84","2026-12-10 18:54:31"],["eds_c","67.10","2026-12-07 22:57:39"],["eds_p","15.72","2026-12-02 19:50:46"],["eds_p","23.39","2026-12-30 10:58:17"],["eds_c","24.54","2026-12-15 17:06:28"],["eds_p","23.79","2026-12-12 10:04:40"],["eds_p","5.71","2026-12-01 17:57:53"],["eds_p","45.26","2026-12-01 02:22:46"],["eds_c","8.39","2026-12-16 00:51:39"],["eds_p","60.50","2026-12-30 00:56:56"],["eds_c","33.95","2026-12-11 06:14:23"],["eds_p","78.96","2026-12-23 23:08:40"],["eds_c","1.81","2026-12-13 14:12:04"],["eds_p","79.95","2026-12-02 06:54:00"],["eds_c","78.06","2026-12-13 00:42:29"],["eds_c","5.62","2026-12-01 10:40:11"],["eds_c","99.40","2026-12-03 08:33:57"],["eds_p","49.41","2026-12-04 19:16:26"],["eds_p","17.18","2026-12-06 08:41:50"],["eds_c","50.61","2026-12-18 15:04:15"],["eds_p","29.58","2026-12-05 02:29:49"],["eds_c","48.62","2026-12-26 12:12:28"],["eds_p","81.05","2026-12-20 07:26:43"],["eds_c","22.22","2026-12-14 06:51:48"],["eds_c","25.95","2026-12-21 09:59:58"],["eds_p","2.87","2026-12-26 03:35:11"],["eds_c","77.17","2026-12-14 16:08:26"],["eds_c","91.68","2026-12-12 01:49:25"],["eds_p","21.65","2026-12-02 09:42:36"],["eds_c","97.71","2026-12-08 23:12:11"],["eds_p","32.97","2026-12-15 21:22:03"],["eds_p","23.36","2026-12-13 04:51:20"],["eds_c","46.72","2026-12-07 04:56:46"],["eds_p","78.43","2026-12-17 14:09:15"],["eds_p","98.01","2026-12-25 06:53:22"],["eds_c","31.88","2026-12-17 23:38:48"],["eds_p","63.38","2026-12-29 10:56:43"],["eds_p","7.58","2026-12-08 22:41:03"],["eds_c","81.33","2026-12-29 01:04:29"],["eds_c","19.96","2026-12-19 03:07:47"],["eds_p","53.23","2026-12-11 18:05:13"],["eds_p","94.29","2026-12-29 15:45:42"],["eds_c","49.42","2026-12-25 15:07:07"],["eds_c","55.47","2026-12-18 06:33:45"],["eds_p","60.06","2026-12-19 18:58:04"],["eds_p","61.26","2026-12-28 23:56:27"],["eds_c","64.64","2026-12-07 14:32:21"],["eds_c","13.92","2026-12-02 03:50:12"],["eds_c","0.03","2026-12-27 14:46:19"],["eds_p","33.33","2026-12-06 00:33:00"],["eds_c","24.29","2026-12-02 19:01:32"],["eds_c","81.58","2026-12-06 21:58:03"],["eds_p","10.19","2026-12-15 11:01:57"],["eds_p","78.49","2026-12-17 01:29:16"],["eds_p","60.53","2026-12-24 12:57:18"],["eds_c","55.46","2026-12-07 17:52:23"],["eds_p","77.68","2026-12-27 07:03:26"],["eds_p","83.93","2026-12-22 13:56:59"],["eds_p","83.20","2026-12-09 17:01:02"],["eds_c","87.91","2026-12-13 20:00:28"],["eds_p","27.35","2026-12-15 04:04:25"],["eds_p","9.33","2026-12-02 22:47:40"],["eds_c","15.09","2026-12-14 10:04:01"],["eds_c","99.99","2026-12-12 21:04:41"],["eds_c","36.77","2026-12-17 02:57:27"],["eds_c","6.41","2026-12-02 15:13:26"],["eds_p","50.67","2026-12-27 13:03:50"],["eds_c","9.65","2026-12-16 23:11:39"],["eds_p","28.75","2026-12-22 20:36:53"],["eds_c","16.25","2026-12-23 18:25:45"],["eds_p","23.05","2026-12-21 20:45:55"],["eds_c","63.82","2026-12-21 16:55:36"],["eds_c","40.26","2026-12-10 04:15:25"],["eds_c","33.41","2026-12-23 13:38:18"],["eds_c","35.74","2026-12-19 15:28:51"],["eds_c","73.30","2026-12-10 04:55:37"],["eds_p","57.20","2026-12-05 00:07:41"],["eds_p","9.68","2026-12-24 09:53:36"],["eds_c","79.65","2026-12-28 11:02:21"],["eds_p","71.91","2026-12-12 22:32:48"],["eds_p","90.29","2026-12-03 23:39:32"],["eds_c","76.91","2026-12-20 02:11:58"],["eds_c","8.56","2026-12-17 09:25:07"],["eds_c","61.76","2026-12-02 12:22:49"],["eds_c","20.99","2026-12-30 16:48:55"],["eds_c","15.95","2026-12-28 11:59:32"],["eds_p","62.22","2026-12-01 04:55:57"],["eds_c","28.28","2026-12-17 08:49:17"],["eds_p","28.08","2026-12-27 19:05:42"],["eds_c","84.67","2026-12-13 02:20:05"],["eds_p","49.92","2026-12-22 02:13:36"],["eds_p","70.34","2026-12-06 17:06:41"],["eds_p","74.33","2026-12-11 22:01:10"],["eds_c","52.93","2026-12-10 06:36:22"],["eds_p","70.83","2026-12-21 01:53:38"],["eds_p","72.59","2026-12-19 13:31:09"],["eds_c","47.24","2026-12-02 14:11:33"],["eds_p","32.71","2026-12-19 09:06:58"],["eds_c","22.98","2026-12-03 23:00:42"],["eds_c","70.36","2026-12-02 05:09:42"],["eds_p","29.69","2026-12-16 23:57:00"],["eds_c","90.50","2026-12-08 12:51:40"],["eds_c","36.92","2026-12-21 08:51:58"],["eds_c","76.19","2026-12-17 01:54:08"],["eds_p","42.62","2026-12-21 11:03:18"],["eds_p","69.01","2026-12-27 22:50:12"],["eds_c","78.50","2026-12-19 10:58:45"],["eds_c","37.66","2026-12-17 16:28:59"],["eds_p","10.64","2026-12-11 13:09:28"],["eds_c","26.16","2026-12-07 22:34:58"],["eds_p","47.96","2026-12-07 01:17:17"],["eds_c","4.02","2026-12-05 05:19:42"],["eds_c","33.13","2026-12-02 05:31:10"],["eds_p","79.76","2026-12-01 20:37:55"],["eds_c","16.68","2026-12-01 23:36:25"],["eds_c","50.38","2026-12-03 16:18:51"],["eds_p","33.68","2026-12-19 23:48:52"],["eds_p","35.48","2026-12-13 10:47:41"],["eds_p","33.61","2026-12-12 00:40:22"],["eds_c","69.07","2026-12-12 19:39:33"],["eds_p","42.22","2026-12-12 12:08:05"],["eds_p","46.38","2026-12-12 03:36:35"],["eds_c","80.84","2026-12-26 13:01:39"],["eds_c","17.36","2026-12-26 17:56:05"],["eds_c","5.06","2026-12-25 18:28:51"],["eds_c","99.21","2026-12-30 14:46:06"],["eds_p","82.73","2026-12-13 12:58:34"],["eds_p","74.60","2026-12-16 04:28:22"],["eds_p","25.90","2026-12-28 00:56:32"],["eds_p","63.26","2026-12-06 08:50:06"],["eds_c","50.48","2026-12-10 20:10:28"],["eds_p","13.64","2026-12-06 22:59:45"],["eds_c","72.93","2026-12-07 14:51:22"],["eds_c","79.74","2026-12-26 16:26:41"],["eds_c","33.08","2026-12-24 07:33:00"],["eds_p","55.22","2026-12-24 12:02:42"],["eds_c","46.16","2026-12-19 23:57:43"],["eds_p","5.00","2026-12-23 10:12:08"],["eds_p","7.01","2026-12-11 08:32:35"],["eds_c","66.22","2026-12-04 00:31:24"],["eds_c","87.77","2026-12-01 05:08:15"],["eds_p","35.09","2026-12-06 07:47:11"],["eds_c","78.82","2026-12-24 20:51:02"],["eds_p","27.66","2026-12-25 11:42:04"],["eds_p","21.19","2026-12-07 04:24:56"],["eds_c","27.86","2026-12-23 23:45:03"],["eds_c","54.81","2026-12-29 14:47:13"],["eds_p","57.04","2026-12-20 10:14:57"],["eds_p","13.72","2026-12-15 05:43:31"],["eds_c","81.46","2026-12-27 10:31:14"],["eds_p","44.11","2026-12-28 18:19:42"],["eds_c","72.77","2026-12-28 03:58:49"],["eds_c","86.66","2026-12-19 04:37:46"],["eds_c","96.30","2026-12-16 17:20:02"],["eds_p","42.68","2026-12-06 18:18:45"],["eds_c","87.59","2026-12-05 11:59:48"],["eds_c","16.96","2026-12-19 22:52:41"],["eds_c","34.66","2026-12-01 10:17:23"],["eds_p","90.89","2026-12-04 20:26:22"],["eds_p","90.44","2026-12-12 20:10:49"],["eds_p","32.90","2026-12-09 19:16:20"],["eds_c","82.54","2026-12-01 23:41:24"],["eds_p","80.61","2026-12-05 07:09:23"],["eds_c","94.75","2026-12-08 19:22:27"],["eds_p","35.10","2026-12-13 22:18:22"],["eds_p","37.96","2026-12-25 11:15:09"],["eds_c","23.88","2026-12-11 23:18:55"],["eds_c","81.16","2026-12-04 06:22:10"],["eds_p","7.26","2026-12-15 01:04:57"],["eds_p","75.44","2026-12-27 12:55:07"],["eds_p","76.91","2026-12-08 23:44:00"],["eds_p","49.70","2026-12-26 10:50:45"],["eds_c","79.49","2026-12-10 14:53:09"],["eds_c","84.11","2026-12-09 21:26:28"],["eds_c","93.30","2026-12-11 15:42:52"],["eds_p","60.93","2026-12-29 08:35:57"],["eds_c","55.27","2026-12-15 23:43:46"],["eds_c","42.63","2026-12-09 13:27:13"],["eds_p","50.81","2026-12-06 04:45:12"],["eds_c","61.58","2026-12-17 08:44:48"],["eds_c","78.21","2026-12-19 12:01:34"],["eds_p","86.74","2026-12-05 04:43:24"],["eds_p","69.89","2026-12-11 01:33:55"],["eds_p","85.64","2026-12-28 05:29:06"],["eds_p","93.58","2026-12-29 07:06:06"],["eds_c","77.35","2026-12-28 09:40:18"],["eds_c","34.29","2026-12-19 02:29:27"],["eds_p","6.59","2026-12-19 17:14:45"],["eds_c","39.01","2026-12-18 03:00:01"],["eds_c","66.59","2026-12-15 19:26:03"],["eds_c","74.52","2026-12-04 16:44:19"],["eds_p","44.17","2026-12-17 13:06:40"],["eds_c","53.01","2026-12-10 13:47:31"],["eds_p","51.01","2026-12-15 02:02:08"],["eds_p","16.75","2026-12-28 05:06:18"],["eds_p","92.52","2026-12-09 08:57:15"],["eds_c","24.64","2026-12-28 22:21:14"],["eds_p","64.06","2026-12-29 14:36:23"],["eds_c","73.74","2026-12-24 12:17:56"],["eds_c","44.93","2026-12-14 00:22:15"],["eds_p","19.55","2026-12-08 16:36:33"],["eds_p","82.68","2026-12-01 18:53:06"],["eds_p","90.88","2026-12-14 07:44:11"],["eds_c","67.26","2026-12-01 17:57:42"],["eds_c","10.64","2026-12-20 17:23:54"],["eds_c","88.70","2026-12-20 08:05:52"],["eds_c","95.72","2026-12-26 21:16:10"],["eds_c","45.20","2026-12-16 18:33:41"],["eds_c","10.74","2026-12-30 04:18:25"],["eds_c","90.31","2026-12-27 12:29:38"],["eds_p","36.38","2026-12-26 13:45:16"],["eds_p","64.56","2026-12-11 15:19:45"],["eds_p","12.72","2026-12-15 10:45:46"],["eds_c","99.80","2026-12-05 19:55:25"],["eds_p","46.84","2026-12-19 16:18:53"],["eds_c","63.64","2026-12-14 00:08:42"],["eds_p","99.97","2026-12-16 07:34:09"],["eds_c","90.81","2026-12-07 01:01:04"],["eds_c","10.52","2026-12-30 11:58:24"],["eds_p","18.96","2026-12-05 06:41:22"],["eds_c","23.00","2026-12-08 16:30:00"],["eds_p","23.00","2026-12-14 23:01:00"],["eds_c","6.96","2026-12-06 13:21:37"],["eds_p","0.29","2026-12-07 20:44:55"],["eds_c","9.86","2026-12-21 04:55:21"],["eds_p","30.00","2026-12-29 01:26:36"],["eds_p","23.73","2026-12-03 17:17:42"],["eds_p","92.70","2026-12-19 12:22:44"],["eds_p","82.78","2026-12-15 18:02:08"],["eds_c","30.66","2026-12-24 02:05:12"],["eds_c","10.73","2026-12-07 20:15:31"],["eds_p","12.52","2026-12-01 10:47:45"],["eds_c","23.11","2026-12-18 12:21:41"],["eds_c","21.84","2026-12-23 23:21:58"],["eds_c","1.66","2026-12-29 08:00:06"],["eds_p","44.81","2026-12-19 09:58:10"],["eds_p","11.82","2026-12-13 06:12:24"],["eds_c","99.16","2026-12-25 06:54:44"],["eds_p","1.80","2026-12-12 23:10:20"],["eds_c","15.53","2026-12-01 12:11:14"],["eds_c","42.11","2026-12-11 19:14:28"],["eds_p","36.96","2026-12-26 18:13:44"],["eds_c","70.51","2026-12-20 20:26:20"],["eds_p","15.39","2026-12-04 02:04:25"],["eds_p","6.90","2026-12-03 05:49:30"],["eds_p","65.60","2026-12-09 20:23:27"],["eds_p","40.04","2026-12-20 10:16:24"],["eds_p","73.21","2026-12-13 03:22:52"],["eds_c","31.74","2026-12-02 05:38:29"],["eds_p","10.64","2026-12-15 22:42:10"],["eds_p","38.12","2026-12-14 20:39:42"],["eds_c","2.92","2026-12-13 23:24:58"],["eds_p","1.60","2026-12-01 23:32:26"],["eds_p","72.89","2026-12-09 22:25:08"],["eds_c","31.00","2026-12-26 18:39:08"],["eds_p","4.01","2026-12-10 00:21:28"],["eds_c","4.06","2026-12-16 05:34:32"],["eds_c","2.53","2026-12-21 15:31:05"],["eds_c","68.35","2026-12-17 23:07:36"],["eds_c","98.32","2026-12-22 04:38:07"],["eds_c","69.47","2026-12-07 18:11:16"],["eds_p","19.76","2026-12-12 23:10:19"],["eds_c","32.46","2026-12-06 12:10:55"],["eds_c","89.54","2026-12-05 00:26:14"],["eds_p","80.74","2026-12-07 07:39:40"],["eds_c","33.75","2026-12-27 21:51:03"],["eds_c","36.14","2026-12-20 01:58:56"],["eds_p","1.39","2026-12-05 03:43:48"],["eds_p","57.40","2026-12-02 15:43:22"],["eds_p","88.78","2026-12-27 05:50:11"],["eds_c","73.90","2026-12-22 23:02:39"],["eds_c","14.23","2026-12-01 21:52:54"],["eds_c","4.06","2026-12-30 14:05:50"],["eds_c","74.54","2026-12-04 09:31:16"],["eds_c","26.48","2026-12-06 04:10:04"],["eds_c","69.02","2026-12-30 00:19:27"],["eds_c","62.55","2026-12-05 07:22:32"],["eds_p","34.53","2026-12-19 19:07:09"],["eds_p","4.75","2026-12-25 05:01:18"],["eds_p","85.14","2026-12-13 07:06:19"],["eds_p","52.34","2026-12-10 20:12:56"],["eds_c","14.48","2026-12-16 02:02:34"],["eds_c","38.12","2026-12-14 12:47:27"],["eds_c","38.89","2026-12-24 05:50:47"],["eds_p","36.15","2026-12-03 00:36:05"],["eds_c","41.90","2026-12-03 12:19:25"],["eds_p","9.37","2026-12-28 22:04:07"],["eds_p","32.24","2026-12-08 01:01:19"],["eds_c","86.27","2026-12-20 02:49:07"],["eds_c","5.25","2026-12-20 21:35:31"],["eds_p","60.59","2026-12-04 11:44:45"],["eds_p","24.17","2026-12-25 03:36:42"],["eds_p","66.50","2026-12-17 09:21:14"],["eds_c","34.88","2026-12-22 23:42:16"],["eds_c","94.23","2026-12-20 09:28:29"],["eds_c","91.14","2026-12-16 09:32:07"],["eds_c","22.64","2026-12-06 09:51:15"],["eds_c","17.39","2026-12-23 08:43:56"],["eds_c","94.47","2026-12-25 00:41:10"],["eds_c","23.25","2026-12-24 08:45:43"],["eds_p","6.22","2026-12-06 19:16:03"],["eds_c","41.59","2026-12-13 00:30:15"],["eds_c","44.94","2026-12-22 23:57:01"],["eds_c","44.65","2026-12-03 11:58:57"],["eds_p","45.77","2026-12-26 17:06:12"],["eds_p","30.38","2026-12-26 05:31:24"],["eds_c","82.67","2026-12-02 09:11:51"],["eds_c","70.60","2026-12-28 01:39:19"],["eds_c","23.14","2026-12-29 20:59:58"],["eds_c","93.21","2026-12-29 01:53:27"],["eds_c","74.40","2026-12-25 12:25:28"],["eds_c","34.95","2026-12-23 18:36:34"],["eds_c","3.96","2026-12-26 22:34:27"],["eds_p","59.85","2026-12-12 04:11:30"],["eds_c","72.19","2026-12-12 15:33:17"],["eds_p","23.79","2026-12-26 10:31:06"],["eds_p","27.12","2026-12-07 01:39:39"],["eds_c","42.35","2026-12-27 13:55:48"],["eds_c","25.47","2026-12-20 01:48:37"],["eds_c","31.17","2026-12-07 04:36:08"],["eds_c","93.38","2026-12-15 00:16:10"],["eds_c","82.34","2026-12-24 15:20:35"],["eds_c","20.57","2026-12-24 18:37:09"],["eds_p","83.30","2026-12-08 00:15:51"],["eds_p","99.00","2026-12-01 19:52:49"],["eds_c","42.90","2026-12-27 15:24:05"],["eds_c","47.37","2026-12-15 12:23:00"],["eds_c","53.96","2026-12-28 13:30:32"],["eds_c","87.31","2026-12-05 02:41:16"],["eds_p","29.58","2026-12-25 09:53:41"],["eds_c","11.14","2026-12-05 08:21:48"],["eds_c","32.57","2026-12-07 21:45:15"],["eds_c","4.14","2026-12-01 08:55:49"],["eds_p","71.39","2026-12-06 21:44:21"],["eds_p","71.36","2026-12-16 22:51:19"],["eds_p","62.96","2026-12-07 07:17:58"],["eds_c","5.54","2026-12-08 08:31:15"],["eds_c","19.47","2026-12-08 22:31:10"],["eds_p","91.04","2026-12-04 14:43:52"],["eds_p","87.68","2026-12-17 17:36:31"],["eds_c","24.13","2026-12-17 01:24:43"],["eds_p","87.84","2026-12-06 20:13:27"],["eds_p","77.15","2026-12-07 11:46:49"],["eds_p","50.53","2026-12-08 01:00:12"],["eds_p","1.58","2026-12-10 23:01:03"],["eds_p","19.91","2026-12-27 01:06:04"],["eds_p","47.52","2026-12-03 03:51:38"],["eds_c","52.15","2026-12-09 18:22:28"],["eds_c","47.78","2026-12-30 02:37:32"],["eds_p","16.34","2026-12-03 11:26:07"],["eds_p","54.25","2026-12-30 18:54:37"],["eds_p","96.88","2026-12-07 01:01:58"],["eds_p","94.66","2026-12-18 09:48:22"],["eds_c","88.08","2026-12-27 01:44:06"],["eds_c","48.37","2026-12-08 09:28:13"],["eds_p","56.61","2026-12-12 05:42:56"],["eds_c","67.32","2026-12-08 13:15:53"],["eds_p","68.84","2026-12-15 13:31:11"],["eds_p","23.44","2026-12-07 20:08:20"],["eds_p","29.89","2026-12-22 00:55:22"],["eds_p","20.03","2026-12-27 06:58:02"],["eds_c","37.26","2026-12-27 18:46:22"],["eds_c","14.83","2026-12-14 03:46:55"],["eds_p","42.03","2026-12-24 17:37:54"],["eds_p","55.19","2026-12-27 23:57:53"],["eds_p","97.14","2026-12-14 19:19:23"],["eds_p","25.61","2026-12-23 21:24:15"],["eds_c","93.33","2026-12-26 10:46:41"],["eds_p","69.10","2026-12-23 10:29:31"],["eds_p","39.29","2026-12-11 09:45:55"],["eds_c","41.28","2026-12-01 06:14:27"],["eds_p","69.86","2026-12-25 00:13:34"],["eds_c","60.59","2026-12-28 10:48:09"],["eds_p","76.13","2026-12-29 18:40:02"],["eds_p","28.76","2026-12-24 21:43:12"],["eds_c","54.20","2026-12-02 17:04:32"],["eds_p","87.82","2026-12-30 06:06:55"],["eds_c","64.48","2026-12-13 15:22:33"],["eds_p","91.90","2026-12-30 10:03:59"],["eds_p","0.20","2026-12-23 06:02:11"],["eds_p","35.73","2026-12-04 05:31:20"],["eds_p","96.42","2026-12-07 05:09:47"],["eds_p","87.64","2026-12-12 10:26:56"],["eds_c","50.46","2026-12-06 16:28:56"],["eds_p","75.71","2026-12-27 10:38:32"],["eds_p","69.32","2026-12-02 22:38:16"],["eds_p","87.54","2026-12-14 06:44:59"],["eds_c","71.78","2026-12-30 04:29:43"],["eds_p","73.15","2026-12-16 13:02:07"],["eds_p","49.96","2026-12-19 01:16:30"],["eds_c","16.15","2026-12-20 18:06:57"],["eds_c","94.78","2026-12-07 08:52:21"],["eds_p","20.02","2026-12-11 01:29:51"],["eds_c","13.57","2026-12-25 17:26:00"],["eds_c","68.07","2026-12-02 08:24:28"],["eds_p","67.39","2026-12-03 11:14:35"],["eds_p","8.54","2026-12-17 05:17:27"],["eds_c","51.14","2026-12-24 14:08:44"],["eds_p","49.72","2026-12-23 15:03:24"],["eds_p","55.53","2026-12-09 13:43:58"],["eds_p","1.55","2026-12-02 05:22:47"],["eds_p","24.88","2026-12-23 05:38:52"],["eds_p","94.44","2026-12-25 20:17:39"],["eds_c","40.03","2026-12-04 15:58:53"],["eds_p","50.66","2026-12-24 20:01:50"],["eds_c","80.65","2026-12-05 16:26:00"],["eds_p","29.74","2026-12-21 18:18:53"],["eds_p","0.76","2026-12-07 08:17:27"],["eds_p","90.43","2026-12-29 14:20:57"],["eds_c","86.36","2026-12-06 17:28:45"],["eds_c","71.61","2026-12-25 04:47:16"],["eds_p","31.39","2026-12-12 10:43:33"],["eds_p","14.20","2026-12-21 09:06:24"],["eds_p","43.46","2026-12-24 11:13:36"],["eds_c","5.82","2026-12-15 10:56:40"],["eds_p","15.20","2026-12-29 23:54:56"],["eds_c","48.65","2026-12-09 16:25:48"],["eds_c","13.82","2026-12-11 10:43:37"],["eds_p","37.91","2026-12-02 08:55:39"],["eds_c","77.25","2026-12-18 19:56:11"],["eds_p","33.73","2026-12-21 00:25:13"],["eds_c","62.16","2026-12-03 01:47:11"],["eds_c","13.35","2026-12-04 18:34:34"],["eds_p","35.64","2026-12-03 08:02:04"],["eds_c","31.07","2026-12-01 15:05:12"],["eds_p","74.28","2026-12-19 15:36:39"],["eds_c","28.84","2026-12-26 23:05:51"],["eds_c","8.01","2026-12-17 12:43:29"],["eds_p","81.46","2026-12-13 15:52:16"],["eds_c","36.64","2026-12-06 21:16:43"],["eds_c","29.57","2026-12-21 21:35:58"],["eds_p","45.87","2026-12-07 13:49:29"],["eds_c","82.90","2026-12-02 16:04:08"],["eds_c","28.14","2026-12-07 08:16:18"],["eds_p","69.52","2026-12-20 22:26:16"],["eds_p","73.68","2026-12-11 09:41:04"],["eds_c","29.48","2026-12-15 21:36:22"],["eds_p","30.47","2026-12-03 22:12:05"],["eds_c","24.24","2026-12-14 10:41:21"],["eds_c","48.82","2026-12-06 12:39:36"],["eds_c","38.41","2026-12-28 14:07:41"],["eds_c","13.86","2026-12-15 16:59:06"],["eds_p","27.95","2026-12-20 23:21:55"],["eds_c","97.60","2026-12-04 10:26:36"],["eds_p","79.28","2026-12-27 09:04:28"],["eds_p","37.25","2026-12-04 21:53:44"],["eds_p","29.65","2026-12-16 05:42:22"],["eds_p","96.68","2026-12-16 19:15:53"],["eds_c","68.44","2026-12-21 11:01:07"],["eds_c","91.93","2026-12-03 13:14:19"],["eds_c","29.67","2026-12-01 02:01:34"],["eds_p","49.59","2026-12-13 00:12:22"],["eds_c","5.05","2026-12-11 04:07:13"],["eds_p","57.99","2026-12-21 08:07:57"],["eds_p","61.49","2026-12-11 11:08:16"],["eds_c","28.78","2026-12-22 04:57:06"],["eds_c","77.86","2026-12-01 22:43:50"],["eds_p","11.85","2026-12-02 02:43:39"],["eds_p","1.72","2026-12-29 07:10:28"],["eds_c","37.41","2026-12-09 09:29:53"],["eds_p","6.09","2026-12-14 08:41:37"],["eds_c","71.10","2026-12-07 09:56:17"],["eds_c","16.03","2026-12-24 08:43:55"],["eds_p","46.63","2026-12-26 10:31:39"],["eds_p","64.48","2026-12-18 20:04:52"],["eds_p","36.50","2026-12-29 18:44:35"],["eds_c","54.69","2026-12-01 10:40:17"],["eds_p","49.31","2026-12-02 19:33:44"],["eds_c","11.51","2026-12-17 02:17:29"],["eds_c","98.00","2026-12-28 00:26:08"],["eds_p","99.31","2026-12-26 20:35:56"],["eds_p","3.27","2026-12-22 20:55:07"],["eds_p","90.26","2026-12-13 04:08:57"],["eds_c","56.21","2026-12-15 17:26:26"],["eds_p","65.75","2026-12-14 23:25:55"],["eds_c","20.48","2026-12-12 13:45:02"],["eds_c","33.66","2026-12-12 01:18:03"],["eds_c","32.02","2026-12-04 23:32:34"],["eds_p","90.96","2026-12-25 06:39:54"],["eds_c","89.86","2026-12-23 17:06:10"],["eds_p","59.40","2026-12-09 06:15:25"],["eds_c","33.07","2026-12-03 01:55:11"],["eds_c","37.11","2026-12-28 19:02:07"],["eds_p","88.61","2026-12-07 04:37:20"],["eds_c","47.30","2026-12-11 06:24:20"],["eds_p","54.96","2026-12-17 06:58:30"],["eds_p","53.64","2026-12-13 13:15:08"],["eds_c","72.43","2026-12-09 05:50:26"],["eds_p","23.14","2026-12-13 23:57:20"],["eds_p","65.05","2026-12-20 16:45:28"],["eds_p","8.59","2026-12-29 02:18:55"],["eds_c","83.29","2026-12-14 12:12:52"],["eds_c","46.77","2026-12-03 23:12:00"],["eds_p","10.08","2026-12-22 16:04:03"],["eds_c","70.15","2026-12-26 07:52:45"],["eds_c","61.00","2026-12-17 19:58:27"],["eds_p","8.30","2026-12-28 14:36:00"],["eds_c","14.51","2026-12-15 15:52:58"],["eds_c","42.13","2026-12-24 09:58:59"],["eds_p","89.10","2026-12-29 23:59:18"],["eds_c","4.57","2026-12-26 17:06:20"],["eds_p","68.43","2026-12-02 06:45:07"],["eds_c","17.37","2026-12-02 05:40:40"],["eds_p","28.05","2026-12-09 22:30:12"],["eds_p","30.20","2026-12-25 03:04:03"],["eds_p","18.91","2026-12-22 17:35:02"],["eds_c","48.25","2026-12-03 21:44:20"],["eds_p","54.20","2026-12-26 20:53:58"],["eds_p","13.76","2026-12-01 06:23:43"],["eds_p","90.71","2026-12-21 06:28:06"],["eds_c","69.25","2026-12-22 08:18:06"],["eds_c","29.89","2026-12-05 08:31:52"],["eds_p","13.84","2026-12-13 09:24:53"],["eds_c","99.67","2026-12-19 07:18:34"],["eds_c","4.06","2026-12-21 00:40:31"],["eds_c","89.43","2026-12-26 02:14:10"],["eds_c","44.44","2026-12-20 15:36:03"],["eds_c","19.21","2026-12-17 08:22:11"],["eds_p","1.30","2026-12-19 10:30:04"],["eds_c","45.09","2026-12-09 17:29:29"],["eds_c","88.76","2026-12-24 17:43:02"],["eds_c","28.56","2026-12-01 05:24:04"],["eds_p","89.29","2026-12-26 17:41:58"],["eds_p","79.85","2026-12-15 16:45:17"],["eds_c","40.45","2026-12-01 16:21:29"],["eds_p","24.83","2026-12-20 20:14:34"],["eds_c","73.35","2026-12-07 17:30:12"],["eds_p","88.53","2026-12-25 00:19:57"],["eds_c","41.57","2026-12-12 00:56:46"],["eds_p","68.84","2026-12-19 17:41:43"],["eds_c","75.32","2026-12-03 06:24:34"],["eds_p","39.70","2026-12-10 21:53:58"],["eds_p","58.16","2026-12-07 17:32:40"],["eds_c","88.68","2026-12-14 19:41:20"],["eds_c","22.53","2026-12-08 08:44:04"],["eds_p","55.05","2026-12-25 22:47:15"],["eds_c","83.32","2026-12-13 13:16:58"],["eds_p","55.73","2026-12-10 04:55:33"],["eds_p","11.92","2026-12-26 03:14:08"],["eds_c","32.01","2026-12-04 21:50:12"],["eds_c","63.71","2026-12-08 01:43:42"],["eds_c","74.43","2026-12-20 15:44:31"],["eds_c","79.08","2026-12-24 12:23:04"],["eds_c","92.51","2026-12-13 17:56:25"],["eds_p","10.44","2026-12-28 15:37:25"],["eds_p","47.06","2026-12-09 04:30:06"],["eds_c","54.38","2026-12-05 20:05:50"],["eds_c","80.31","2026-12-10 02:57:50"],["eds_p","2.47","2026-12-07 08:01:39"],["eds_p","24.61","2026-12-18 13:58:46"],["eds_p","47.85","2026-12-24 10:54:12"],["eds_p","78.17","2026-12-24 21:19:27"],["eds_p","31.20","2026-12-21 19:55:37"],["eds_p","21.66","2026-12-30 20:10:02"],["eds_p","5.32","2026-12-18 09:35:11"],["eds_c","55.03","2026-12-08 06:26:46"],["eds_c","1.19","2026-12-27 05:26:14"],["eds_p","97.17","2026-12-26 02:06:09"],["eds_p","80.92","2026-12-25 03:20:01"],["eds_c","36.49","2026-12-30 21:29:22"],["eds_p","8.24","2026-12-07 13:17:50"],["eds_c","69.79","2026-12-29 20:41:28"],["eds_p","8.93","2026-12-04 08:44:13"],["eds_p","80.61","2026-12-08 04:43:30"],["eds_c","24.30","2026-12-20 04:08:41"],["eds_p","30.18","2026-12-02 20:47:35"],["eds_c","98.52","2026-12-20 18:24:58"],["eds_c","66.39","2026-12-17 22:41:51"],["eds_p","76.73","2026-12-11 08:33:28"],["eds_c","43.07","2026-12-26 11:21:53"],["eds_p","83.58","2026-12-27 16:35:44"],["eds_c","5.54","2026-12-28 18:27:40"],["eds_p","87.41","2026-12-04 11:21:37"],["eds_p","88.19","2026-12-07 08:33:22"],["eds_p","51.48","2026-12-07 13:41:11"],["eds_p","31.74","2026-12-03 23:01:23"],["eds_c","55.96","2026-12-09 06:19:38"],["eds_p","20.18","2026-12-09 22:02:22"],["eds_p","77.39","2026-12-06 01:09:28"],["eds_c","40.76","2026-12-11 16:08:52"],["eds_p","80.95","2026-12-15 10:50:31"],["eds_p","48.42","2026-12-01 06:37:21"],["eds_c","54.77","2026-12-26 17:45:48"],["eds_c","14.07","2026-12-17 16:33:04"],["eds_c","59.65","2026-12-29 17:10:49"],["eds_p","34.40","2026-12-09 02:05:51"],["eds_c","79.43","2026-12-19 23:09:03"],["eds_c","91.35","2026-12-29 11:08:18"],["eds_p","85.83","2026-12-08 00:00:12"],["eds_p","90.87","2026-12-26 05:39:54"],["eds_c","43.86","2026-12-25 11:59:32"],["eds_p","52.37","2026-12-08 13:47:22"],["eds_p","75.68","2026-12-12 11:41:18"],["eds_c","37.73","2026-12-08 11:09:43"],["eds_c","18.25","2026-12-05 22:03:13"],["eds_p","50.38","2026-12-04 23:41:16"],["eds_p","6.78","2026-12-17 13:36:17"],["eds_p","46.07","2026-12-27 17:51:05"],["eds_c","24.62","2026-12-23 14:15:03"],["eds_c","14.35","2026-12-09 03:32:35"],["eds_p","71.68","2026-12-19 20:47:13"],["eds_p","42.87","2026-12-23 11:32:50"],["eds_p","66.99","2026-12-12 18:07:46"],["eds_p","79.83","2026-12-12 06:49:10"],["eds_p","18.03","2026-12-25 11:54:23"],["eds_p","76.55","2026-12-08 18:49:36"],["eds_c","67.49","2026-12-27 08:57:48"],["eds_c","71.55","2026-12-03 12:12:47"],["eds_c","29.46","2026-12-17 12:50:08"],["eds_p","63.74","2026-12-20 10:50:03"],["eds_c","41.16","2026-12-12 11:39:42"],["eds_p","92.27","2026-12-02 10:07:00"],["eds_c","18.88","2026-12-29 08:40:07"],["eds_c","4.81","2026-12-04 13:58:22"],["eds_c","31.49","2026-12-19 19:55:33"],["eds_c","35.37","2026-12-07 01:50:19"],["eds_c","0.61","2026-12-11 13:01:53"],["eds_p","72.91","2026-12-05 14:16:01"],["eds_c","92.69","2026-12-04 08:45:35"],["eds_p","61.11","2026-12-10 22:23:17"],["eds_c","53.50","2026-12-25 04:39:17"],["eds_p","48.06","2026-12-07 05:45:06"],["eds_c","83.49","2026-12-05 14:22:00"],["eds_c","98.51","2026-12-29 13:03:11"],["eds_p","87.61","2026-12-13 16:40:23"],["eds_c","54.23","2026-12-24 15:15:03"],["eds_c","38.01","2026-12-09 10:32:04"],["eds_c","89.89","2026-12-06 09:21:19"],["eds_c","14.74","2026-12-06 02:31:14"],["eds_p","13.85","2026-12-30 20:51:42"],["eds_p","67.47","2026-12-25 02:45:33"],["eds_p","49.23","2026-12-03 23:06:53"],["eds_c","13.36","2026-12-12 20:56:04"],["eds_c","56.23","2026-12-08 08:02:43"],["eds_c","27.26","2026-12-09 14:00:35"],["eds_p","49.72","2026-12-16 16:54:10"],["eds_c","81.90","2026-12-04 20:29:42"],["eds_c","62.74","2026-12-22 14:40:09"],["eds_c","58.48","2026-12-08 10:03:20"],["eds_p","90.66","2026-12-20 22:57:36"],["eds_p","55.75","2026-12-18 23:30:35"],["eds_c","90.93","2026-12-23 09:09:34"],["eds_c","9.39","2026-12-20 19:15:58"],["eds_c","4.36","2026-12-23 09:59:58"],["eds_p","37.35","2026-12-26 06:28:02"],["eds_p","95.64","2026-12-20 00:29:02"],["eds_p","84.31","2026-12-18 00:05:27"],["eds_p","19.63","2026-12-07 05:03:56"],["eds_c","32.14","2026-12-23 08:13:22"],["eds_p","85.04","2026-12-16 23:05:18"],["eds_p","69.60","2026-12-03 16:47:38"],["eds_p","75.08","2026-12-13 15:00:01"],["eds_p","43.06","2026-12-13 22:28:33"],["eds_p","80.86","2026-12-05 14:38:47"],["eds_p","5.14","2026-12-17 17:48:19"],["eds_p","43.15","2026-12-28 10:23:36"],["eds_p","79.40","2026-12-15 14:20:06"],["eds_c","5.93","2026-12-20 11:01:28"],["eds_p","38.26","2026-12-05 10:33:24"]],"filters":[],"charts":[{"x":2,"period":"week","y":1,"group":0,"agg":"avg","tab":"line","title":"","left":0,"top":0,"w":1475,"h":390,"overrides":{"[\"group\",0,\"eds_p\"]":"#0bb4ad","[\"group\",0,\"eds_c\"]":"#674af1"},"groupSet":true,"extraRows":[],"extraCols":[]}],"savedAt":"2026-12-31T06:17:03.644Z","source":"data.csv","restrictRows":false,"linkKey":"22ed36be-83c2-405f-a3c5-4c2103d55885"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+scatter:'M3 3v17h18M7 14h.1M10 10h.1M13 13h.1M16 6h.1M19 9h.1',cross:'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 9v11',
+link:'M9 15l6-6M11 6l2-2a5 5 0 1 1 7 7l-3 3M13 18l-2 2a5 5 0 0 1-7-7l3-3',panel:'M3 4h18v16H3zM9 4v16M6 8h.1M6 12h.1',undo:'M8 4 3 9l5 5 M4 9h10a6 6 0 0 1 0 12h-3',redo:'M16 4l5 5-5 5 M20 9H10a6 6 0 0 0 0 12h3',more:'M5 12h.2M12 12h.2M19 12h.2',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',edit:'M4 16L16 4l4 4L8 20H4zM13 7l4 4', palette:'M12 3a9 9 0 1 0 0 18c4 0-1-6 4-6h2c6 0 4-12-6-12M7 10h.2M11 7h.2M16 9h.2M7 14h.2',size:'M3 9V4h5M21 15v5h-5M4 20 20 4M13 4h7v7M4 13v7h7',
+
+file:'M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8z M14 2v6h6M8 12h8v6H8zM8 15h8M12 12v6',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.4 9a2.65 2.65 0 1 1 4.4 2c-1 .8-1.8 1.1-1.8 2.5M12 17h.01',
+upload:'M12 16V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+download:'M12 3v13M7 11l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3',
+search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+filter:'M3 4h18l-7 8v7l-4 2v-9z',plus:'M12 5v14M5 12h14',line:'M3 3v17h18M6.5 14l4-5 4 3 6-8',
+bar:'M3 20h18M6 16V9M12 16V4M18 16v-5',table:'M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16M15 9v11',
+reset:'M3 4v6h6M3.5 10a9 9 0 1 1 .7 6',expand:'M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5',collapse:'M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5',
+swap:'M3 8h17l-4-4M21 16H4l4 4',x:'M6 6l12 12M6 18 18 6',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',sort:'M8 19V5L4 9M16 5v14l4-4',
+date:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 14h.1M12 14h.1M16 14h.1M8 17h.1M12 17h.1',
+sliders:'M4 7h6M14 7h6M4 17h10M18 17h2M10 5h4v4h-4zM14 15h4v4h-4z'};
+function icon(k){return '<svg class="ico icon-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+(k==='scatter'?[[7,14],[11,9],[14,12],[17,5],[20,8]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.6" stroke="none" fill="currentColor"/>').join('')+'<path d="M3 3v17h18"/>':k==='handle'?[6,12,18].map(y=>[9,15].map(x=>'<circle fill="currentColor" stroke="none" cx="'+x+'" cy="'+y+'" r="1.55"/>').join('')).join(''):'<path d="'+paths[k]+'"/>')+'</svg>'}
+const aggNames={sum:'합계',avg:'평균',count:'행 개수',valid:'값 개수',distinct:'고유값 수',min:'최솟값',max:'최댓값'};
+const defaultColors=['#674af1','#0bb4ad','#ff9545','#3777ea','#e45890','#8c6ac4','#80a02b','#b97351','#d3ab13','#3492a7','#e35448','#435379'];
+const compare=new Intl.Collator('ko',{numeric:true}),fmt=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:6});
+const f=n=>n==null?'–':(n!==0&&(Math.abs(n)<.000001||Math.abs(n)>1e15)?n.toExponential(3):fmt.format(n));
+const val=v=>v===''?'(빈 값)':v;
+function numeric(v){
+ if(typeof v==='number')return Number.isFinite(v)?v:null;
+ let a=v.trim().replace(/^[₩$€£]\s*/,'').replace(/\s*(원|%)$/,'');
+ if(/^\(.*\)$/.test(a))a='-'+a.slice(1,-1);
+ if(!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(a))return null;
+ let n=Number(a.replaceAll(',',''));return Number.isFinite(n)?n:null
+}
+function options(arr,selected){return arr.map(([key,v])=>'<option value="'+esc(key)+'" '+(key===selected?'selected':'')+'>'+esc(v)+'</option>').join('')}
+let heads,rows,kinds,filters,charts,filtered,theme,editor=null,records=[],cache=new Map();
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const periods={raw:'원본',month:'월별',week:'주별 (월요일 시작)'};
+function calendar(v){
+ const m=/^(\d{4})(?:[-./]\s*|년\s*|(?=\d{4}(?:\D|$)))(\d{1,2})(?:(?:[-./]\s*|월\s*|(?=\d{2}(?:\D|$)))(\d{1,2})일?)?월?\.?(?:[T\s].*)?$/.exec(v);
+ if(!m)return null;
+ const y=+m[1],mo=+m[2],day=+(m[3]||1);
+ const dt=new Date(Date.UTC(y,mo-1,day));
+ if(dt.getUTCFullYear()!==y||dt.getUTCMonth()+1!==mo||dt.getUTCDate()!==day)return null;
+ return {dt,day:!!m[3]}
+}
+function bucket(v,period){
+ if(!period||period==='raw')return v;
+ let d=calendar(v);
+ if(!d)return null;
+ if(period==='month')return d.dt.toISOString().slice(0,7);
+ if(!d.day)return null;
+ d.dt.setUTCDate(d.dt.getUTCDate()-(d.dt.getUTCDay()+6)%7);
+ return d.dt.toISOString().slice(0,10)
+}
+function dims(c,axis){
+ const first=axis==='row'?c.x:c.group;
+ return first<0?[]:[first,...(axis==='row'?c.extraRows||[]:c.extraCols||[])]
+}
+function tupleKey(r,dim){return dim.length>1?JSON.stringify(dim.map(i=>r[i])):dim.length?r[dim[0]]:null}
+function partsOf(key,dim){return dim.length>1?JSON.parse(key):[key]}
+function orderKeys(keys,dim){
+ if(dim.length<2)return keys;
+ const lookup=new Map(keys.map(k=>[k,partsOf(k,dim)]));
+ return keys.sort((a,b)=>{
+  const x=lookup.get(a),y=lookup.get(b);
+  for(let i=0;i<dim.length;i++)if(x[i]!==y[i])return compare.compare(x[i],y[i])||(x[i]<y[i]?-1:1);
+  return 0
+ })
+}
+function pointKeys(c,r){
+ if(c.tab==='cross')return [tupleKey(r,dims(c,'row')),tupleKey(r,dims(c,'col'))];
+ return [c.tab==='line'?bucket(r[c.x],c.period):r[c.x],c.group<0?null:r[c.group]]
+}
+function caption(c){
+ if(c.title)return c.title;
+ if(c.tab==='scatter')return heads[c.x]+' × '+heads[c.y];
+ const axis=c.tab==='cross'?[...dims(c,'row'),...dims(c,'col')].map(i=>heads[i]).join(' · '):heads[c.x];
+ const tail=c.tab==='line'&&c.period&&c.period!=='raw'?' · '+periods[c.period]:'';
+ return axis+'별 '+(c.agg==='count'?'행 개수':heads[c.y]+(c.agg==='sum'?'':' '+aggNames[c.agg]))+tail
+}
+function filteredRows(input,entries){
+ const rules=[];
+ for(const [i,v] of entries){
+  if(v===null)continue;
+  if(typeof v==='string')rules.push(r=>r[i]===v);
+  else if(Array.isArray(v.any)){
+   const allowed=new Set(v.any);rules.push(r=>allowed.has(r[i]))
+  }else{
+   const term=v.contains.toLowerCase();rules.push(r=>r[i].toLowerCase().includes(term))
+  }
+ }
+ return input.filter(row=>rules.every(fn=>fn(row)))
+}
+function listValues(text){return [...new Set(text.split(/\r\n?|\n/).map(t=>t.trim()).filter(Boolean))]}
+function applyList(i,list){
+ filters.set(i,list.length?{any:list}:null);drawFilters();apply()
+}
+function listDialog(i){
+ const dialog=document.createElement('dialog'),current=filters.get(i);
+ dialog.className='multiDialog';
+ dialog.innerHTML='<h2>'+esc(heads[i])+' · 여러 값 필터</h2><p>한 줄에 한 값씩 붙여넣으세요. 목록 중 하나와 정확히 일치하면 표시합니다. 대소문자를 구분합니다.</p><textarea rows="8" aria-label="여러 값 붙여넣기" placeholder="a&#10;b&#10;c&#10;d"></textarea><p class="small" aria-live="polite"></p><div class="flex"><button class="outline">전체 보기</button><span class="grow"></span><button class="cancel">취소</button><button class="primary">적용</button></div>';
+ const area=dialog.querySelector('textarea'),info=dialog.querySelector('.small');
+ const available=new Set(choices(i));
+ area.value=current?.any?.join('\n')??(typeof current==='string'?current:'');
+ area.oninput=()=>{const a=listValues(area.value);info.textContent=a.length?'입력 '+f(a.length)+'개 · 일치 '+f(a.filter(v=>available.has(v)).length)+'개 · 빈 줄과 중복 제외':'빈 목록을 적용하면 필터가 해제됩니다.'};
+ area.oninput();
+ dialog.querySelector('.outline').onclick=()=>{dialog.close();applyList(i,[])};
+ dialog.querySelector('.cancel').onclick=()=>dialog.close();
+ dialog.querySelector('.primary').onclick=()=>{dialog.close();applyList(i,listValues(area.value))};
+ area.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();dialog.querySelector('.primary').click()}};
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();area.focus();area.select()
+}
+function choices(i){
+ if(!cache.has(i))cache.set(i,[...new Set(rows.map(r=>r[i]))].sort((a,b)=>compare.compare(a,b)));
+ return cache.get(i)
+}
+function setStyle(){
+ let rgb=theme.bg.match(/[a-f\d]{2}/ig).map(x=>parseInt(x,16));
+ let root=document.documentElement.style;
+ root.setProperty('--bg',theme.bg);root.setProperty('--head',rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>150?'#19233b':'#ffffff');root.setProperty('--violet',theme.accent)
+}
+function shadeKey(c,g){return JSON.stringify(g===null?['metric',c.y]:['group',c.group,g])}
+function tone(c,g){
+ let i=g===null?0:choices(c.group).indexOf(g);
+ return c.overrides[shadeKey(c,g)]||theme.palette[i%theme.palette.length]
+}
+let paperWidth=1200;
+function layoutSize(c,tile){
+ tile.classList.toggle('short',c.h<(c.w<542?302:254));
+ tile.style.setProperty('--x-fit',(100*c.left/paperWidth)+'%');tile.style.setProperty('--w-fit',(100*c.w/paperWidth)+'%');
+ for(let [key,value] of Object.entries({left:c.left,top:c.top,width:c.w,height:c.h}))tile.style.setProperty('--'+key,value+'px')
+}
+function sizePage(){
+ const b=$('board'),surface=$('surface');
+ const h=Math.max(0,...charts.map(c=>c.top+c.h));
+ b.style.width=paperWidth+'px';b.style.height=(h+(editor?96:0))+'px';
+ if(!editor){
+ const width=surface.clientWidth||paperWidth;
+ b.style.width=Math.max(width,paperWidth)+'px';
+ let factor=Math.min(1,width/paperWidth);
+ b.style.transform='scale('+factor+')';surface.style.height=Math.ceil(factor*h)+'px'
+ }
+}
+function apply(){
+ filtered=filteredRows(rows,filters);
+ $('tip').hidden=true;for(let rec of records)rec.obs.disconnect();
+ records=[];$('board').innerHTML='';
+ sizePage();charts.forEach((c,i)=>records.push(card(c,i)));
+ if(editor)editor.updated()
+}
+function startFixed(d){
+ paperWidth=d.paperWidth;heads=d.heads;kinds=d.kinds;rows=d.rows;theme=d.theme;charts=d.charts;filters=new Map(d.filters);cache.clear();
+ setStyle();$('boardTitle').textContent=d.name;$('clear').innerHTML=icon('reset');drawFilters();apply();new ResizeObserver(sizePage).observe($('surface'))
+}
+function drawFilters(){
+ $('filters').innerHTML='';if(editor)$('add').disabled=filters.size===heads.length;
+ $('filterbar').hidden=!editor&&!filters.size;
+ $('clear').hidden=!filters.size;
+ $('clear').onclick=()=>{for(let key of filters.keys())filters.set(key,null);drawFilters();apply()};
+ for(const [i,value] of filters){
+ let box=document.createElement('div');box.className='filter';
+ box.innerHTML='<div class="flex between"><label class="truncate" for="filter'+i+'">'+esc(heads[i])+'</label>'+(editor?'<button class="icon" aria-label="필터 삭제">'+icon('x')+'</button>':'')+'</div>';
+ if(editor)box.querySelector('button').onclick=()=>{filters.delete(i);drawFilters();apply()};
+ let values=choices(i);
+ if(typeof value==='string'&&!values.includes(value))values=[value,...values];
+ if(value?.any){
+ let summary=document.createElement('button');summary.className='multiButton';summary.id='filter'+i;
+ summary.textContent='OR · '+f(value.any.length)+'개 수정';summary.title=value.any.slice(0,25).join(' / ');summary.onclick=()=>listDialog(i);box.append(summary)
+ }else if((values.length<3001||typeof value==='string')&&!(value&&typeof value==='object')){
+ let sel=document.createElement('select');sel.id='filter'+i;sel.innerHTML=options([[-1,'전체'],...values.map((v,j)=>[j,val(v)])],values.indexOf(value));
+ sel.onchange=()=>{filters.set(i,sel.value==='-1'?null:values[+sel.value]);apply()};box.append(sel)
+ }else{
+ let input=document.createElement('input');input.id='filter'+i;input.className='search';input.style.width='100%';input.type='search';input.placeholder='포함하는 값 입력';input.value=value?.contains||'';
+ input.onchange=()=>{filters.set(i,input.value?{contains:input.value}:null);apply()};box.append(input)
+ }
+ if(!value?.any){
+  const multi=document.createElement('button');multi.className='multiButton';multi.textContent='여러 값';multi.title='여러 줄 붙여넣기 · OR';multi.onclick=()=>listDialog(i);box.append(multi)
+ }
+ box.onpaste=e=>{
+  const text=e.clipboardData?.getData('text/plain');
+  if(text&&/[\r\n]/.test(text)){e.preventDefault();applyList(i,listValues(text))}
+ };
+ $('filters').append(box)
+ }}
+function card(s,index){
+ const doc=document,byId=id=>doc.getElementById(id);
+ const tile=doc.createElement('section');tile.className='tile card';
+ tile.innerHTML='<div class="charttop flex between"><h2></h2></div><div class="legend"></div><div class="plot"></div>';
+ layoutSize(s,tile);byId('board').append(tile);
+ let title=tile.querySelector('h2'),legend=tile.querySelector('.legend'),plot=tile.querySelector('.plot');
+ const $=id=>({plot,title,legend})[id]||byId(id);
+ let model=aggregate(),colors=model.gs.length>12?[]:model.gs.map(g=>tone(s,g)),record={tile,plot,model,colors,blocked:false};
+ function paintLegend(){
+ if(s.hideLegend||s.tab==='cross'||model.gs.length>12)return;
+ model.gs.forEach((g,i)=>{
+ let t=g===null?metric():val(g);
+ if(editor){
+ let label=doc.createElement('label');label.title=t+' 색상 변경';
+ label.innerHTML='<b class="swatch" style="background:'+colors[i]+'"><input aria-label="'+esc(t)+' 색상" type="color" value="'+colors[i]+'"></b>'+esc(t);
+ label.querySelector('input').oninput=e=>{let v=e.target.value;s.overrides[shadeKey(s,g)]=v;colors[i]=v;label.firstChild.style.background=v;graph()};
+ legend.append(label)
+ }else{
+ let el=doc.createElement('span');el.innerHTML='<b class="dot" style="background:'+colors[i]+'"></b>'+esc(t);legend.append(el)
+ }
+ })
+ }
+
+function stat(){return {n:0,v:0,total:0,low:Infinity,high:-Infinity,set:s.agg==='distinct'?new Set():null}}
+function add(a,v,n){
+ a.n++;if(v==='')return;if(a.set)a.set.add(v);
+ if(n!==null){a.total+=n;a.low=Math.min(a.low,n);a.high=Math.max(a.high,n)}
+ if(n!==null||['valid','distinct'].includes(s.agg))a.v++
+}
+function result(a){
+ if(!a||!a.n)return null;
+ switch(s.agg){case 'count':return a.n;case 'valid':return a.v;case 'distinct':return a.set.size}
+ if(!a.v)return null;return s.agg==='sum'?a.total:s.agg==='avg'?a.total/a.v:s.agg==='min'?a.low:a.high
+}
+function points(){
+ const points=[],groups=new Map();
+ for(const r of filtered){
+  const x=numeric(r[s.x]),y=numeric(r[s.y]),g=s.group<0?null:r[s.group];
+  if(x===null||y===null)continue;
+  if(!groups.has(g))groups.set(g,groups.size);
+  points.push({x,y,g,r,j:groups.get(g)})
+ }
+ return {points,xs:points,gs:[...groups.keys()]}
+}
+function scatter(){
+ const plot=$('plot'),pts=model.points;
+ const w=Math.max(260,plot.clientWidth),h=Math.max(150,plot.clientHeight-(plot.clientWidth<w?16:0));
+ const axis=key=>{
+  let lo=Infinity,hi=-Infinity;
+  for(const p of pts){lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])}
+  const pad=hi===lo?Math.abs(lo)*.05||1:(hi-lo)*.045;
+  return ticks(lo-pad,hi+pad)
+ };
+ const tx=axis('x'),ty=axis('y');
+ const label=v=>{let t=f(v);return t.length>11?v.toExponential(3):t};
+ const l=Math.max(48,...ty.map(v=>label(v).length*7+26)),t=16,b=h-46,r=w-20;
+ const X=v=>l+(v-tx[0])/(tx.at(-1)-tx[0])*(r-l),Y=v=>b-(v-ty[0])/(ty.at(-1)-ty[0])*(b-t);
+ let output=['<svg xmlns="http://www.w3.org/2000/svg" class="graph scatter" width="'+w+'" height="'+h+'" role="img" aria-label="'+esc(caption(s))+'" font-family="Arial,Malgun Gothic,sans-serif" font-size="12" fill="#65728a">'];
+ function grid(values,vertical){
+  const step=vertical?Math.max(1,Math.ceil((Math.max(...values.map(v=>label(v).length))*7+14)*(values.length-1)/(r-l))):Math.max(1,Math.ceil(21*(values.length-1)/(b-t)));
+  values.forEach((v,i)=>{
+   if(i%step)return;
+   let x=vertical?X(v):l-7,y=vertical?b+18:Y(v)+4;
+   output.push('<path stroke="'+(v?'#e2e6ef':'#b0bdd4')+'" stroke-dasharray="'+(v?'3 4':'none')+'" d="'+(vertical?'M'+x+' '+t+'V'+b:'M'+l+' '+Y(v)+'H'+r)+'"/><text x="'+x+'" y="'+y+'" text-anchor="'+(!vertical||x+label(v).length*4>w?'end':'middle')+'">'+label(v)+'</text>')
+  })
+ }
+ grid(tx,true);grid(ty,false);
+ output.push('<g font-weight="600" text-anchor="middle"><text x="'+((l+r)/2)+'" y="'+(h-5)+'">'+esc(heads[s.x])+'</text><text transform="translate(12 '+((t+b)/2)+') rotate(-90)">'+esc(heads[s.y])+'</text></g>');
+ const radius=pts.length>4000?2.3:pts.length>500?3.2:4.8;
+ pts.forEach((p,i)=>output.push('<circle data-point="'+i+'" cx="'+X(p.x).toFixed(2)+'" cy="'+Y(p.y).toFixed(2)+'" r="'+radius+'" fill="'+colors[p.j]+'" fill-opacity=".74" stroke="white" stroke-width=".6"/>'));
+ plot.innerHTML=output.join('')+'<g class="guide"></g></svg>';
+ const svg=plot.firstChild,tip=$('tip');
+ svg.onpointermove=e=>{
+  const p=pts[e.target.dataset.point];
+  if(!p){tip.hidden=true;return}
+  tip.innerHTML=(p.g===null?'':'<b>'+esc(val(p.g))+'</b>')+[s.x,s.y].map(i=>'<div>'+esc(heads[i])+'<strong>'+esc(p.r[i])+'</strong></div>').join('');
+  tip.hidden=false;tip.style.left=Math.max(6,e.clientX+tip.offsetWidth+19>innerWidth?e.clientX-tip.offsetWidth-15:e.clientX+15)+'px';tip.style.top=Math.max(6,Math.min(innerHeight-tip.offsetHeight-8,e.clientY-30))+'px'
+ };
+ svg.onpointerleave=()=>tip.hidden=true;
+ if(editor)svg.onclick=e=>{const p=pts[e.target.dataset.point];if(p)editor.pick(index,p.r,p.g)}
+}
+function aggregate(){
+ if(s.tab==='scatter')return points();
+ let map=new Map(),cols=new Map(),total=stat(),cross=s.tab==='cross';
+ for(let r of filtered){
+ let [x,g]=pointKeys(s,r),v=r[s.y],n=numeric(v);
+ if(x===null)continue;
+ if(!map.has(x))map.set(x,{cells:new Map(),total:stat()});
+ if((cross&&(cols.size>500||map.size*(cols.size+2)>80000))||(!cross&&(map.size>2000||cols.size>12)))break;
+ let row=map.get(x);if(!row.cells.has(g))row.cells.set(g,stat());if(!cols.has(g))cols.set(g,stat());
+ add(row.cells.get(g),v,n);add(row.total,v,n);add(cols.get(g),v,n);add(total,v,n)
+ }
+ let xs=[...map.keys()].sort((a,b)=>kinds[s.x]==='num'?(numeric(a)??-Infinity)-(numeric(b)??-Infinity):compare.compare(a,b)),gs=[...cols.keys()];
+ if(cross){orderKeys(xs,dims(s,'row'));orderKeys(gs,dims(s,'col'))}
+ if(s.tab==='line'&&s.period&&s.period!=='raw')xs.sort();
+ return {xs,gs,get:(x,g)=>result(map.get(x).cells.get(g)),row:x=>result(map.get(x).total),col:g=>result(cols.get(g)),total:result(total)}
+}
+const metric=()=>s.tab==='scatter'?heads[s.y]:s.agg==='count'?'행 개수':heads[s.y]+(s.agg==='sum'?'':' '+aggNames[s.agg]);
+function render(){
+ $('tip').hidden=true;let {xs,gs}=model,cross=s.tab==='cross';
+ $('title').textContent=caption(s);
+ paintLegend();
+ let msg=s.tab==='scatter'&&filtered.length&&!xs.length?'X축과 Y축에 숫자 값이 있는 필드를 선택하세요.':!xs.length?'조건에 맞는 데이터가 없습니다. 필터를 변경해 주세요.':cross&&(gs.length>500||xs.length*(gs.length+2)>80000)?'표가 너무 큽니다. 필터를 적용하거나 열을 변경해 주세요.':!cross&&gs.length>12?'색상 기준은 최대 12개 그룹까지 표시합니다. 다른 필드를 고르거나 필터를 적용해 주세요.':!cross&&s.tab!=='scatter'&&xs.length>2000?'X축 값이 2,000개를 초과합니다. 필터를 적용하거나 X축을 변경해 주세요.':'';
+ record.blocked=!!msg;
+ if(msg){$('plot').innerHTML='<div class="empty">'+msg+'</div>';return}
+ if(cross)pivot();else graph()
+}
+function pivot(){
+ const {xs,gs,get,row,col,total}=model,rr=dims(s,'row'),cc=dims(s,'col'),groups=cc.length>0;
+ const rparts=xs.map(k=>partsOf(k,rr)),cparts=gs.map(k=>partsOf(k,cc));
+ function spans(values,depth){
+  const result=[];
+  for(let i=0;i<values.length;){
+   let j=i+1;
+   while(j<values.length&&values[i].slice(0,depth+1).every((v,k)=>v===values[j][k]))j++;
+   result[i]=j-i;i=j
+  }
+  return result
+ }
+ let header='',n=Math.max(1,cc.length);
+ for(let level=0;level<n;level++){
+  header+='<tr>';
+  if(!level)header+=rr.map((id,k)=>'<th class="rowHead" rowspan="'+n+'">'+esc(heads[id])+(k===rr.length-1&&groups?'<small>'+esc(cc.map(i=>heads[i]).join(' › '))+'</small>':'')+'</th>').join('');
+  const widths=spans(cparts,level);
+  cparts.forEach((a,j)=>{if(widths[j])header+='<th scope="col" colspan="'+widths[j]+'">'+esc(groups?val(a[level]):metric())+'</th>'});
+  if(!level&&groups)header+='<th rowspan="'+n+'">전체</th>';
+  header+='</tr>'
+ }
+ const heights=rr.map((_,k)=>spans(rparts,k));
+ let html='<table class="pivot levels"><thead>'+header+'</thead><tbody>';
+ xs.forEach((x,i)=>{
+  html+='<tr>';
+  rparts[i].forEach((v,k)=>{if(heights[k][i])html+='<th scope="row" rowspan="'+heights[k][i]+'">'+esc(val(v))+'</th>'});
+  html+=gs.map((g,j)=>'<td data-i="'+i+'" data-j="'+j+'">'+f(get(x,g))+'</td>').join('')+(groups?'<td data-i="'+i+'"><b>'+f(row(x))+'</b></td>':'')+'</tr>'
+ });
+ $('plot').innerHTML=html+'</tbody><tfoot><tr><td colspan="'+rr.length+'">전체</td>'+gs.map(g=>'<td>'+f(col(g))+'</td>').join('')+(groups?'<td>'+f(total)+'</td>':'')+'</tr></tfoot></table>';
+ if(editor)$('plot').querySelector('tbody').onclick=e=>{let cell=e.target.closest('td[data-i]');if(cell)editor.pick(index,xs[cell.dataset.i],gs[cell.dataset.j])}
+}
+function ticks(lo,hi){
+ let raw=(hi-lo)/5,base=10**Math.floor(Math.log10(raw||1)),step=([1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*base>=raw)||10)*base;
+ if(s.tab!=='scatter'&&['count','valid','distinct'].includes(s.agg))step=Math.max(1,Math.ceil(step));
+ let min=Math.floor(lo/step),max=Math.ceil(hi/step);
+ if(!Number.isFinite(min+max)||max-min>12)return [0,1];
+ return Array.from({length:max-min+1},(_,i)=>Number(((i+min)*step).toPrecision(12)))
+}
+function graph(){
+ if(s.tab==='scatter')return scatter();
+ let plot=$('plot'),{xs,gs,get}=model,bar=s.tab==='bar',n=xs.length,m=gs.length,lo=0,hi=0,present=false;
+ for(let x of xs)for(let g of gs){let v=get(x,g);if(v==null)continue;present=true;lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ if(!present||!Number.isFinite(hi-lo)){record.blocked=true;plot.innerHTML='<div class="empty">표시할 수 있는 숫자가 없습니다. 집계 방식을 변경해 주세요.</div>';return}
+ let ts=ticks(lo,hi||(!lo?1:0));lo=ts[0];hi=ts.at(-1);
+ let abs=Math.max(-lo,hi),unit=abs>=1e12?1e12:abs>=1e8?1e8:abs>=1e4?1e4:1,suffix=({10000:'만',100000000:'억',1000000000000:'조'})[unit]||'';
+ let labels=ts.map(v=>v===0?'0':f(v/unit)+suffix);
+ let left=Math.max(34,...labels.map(t=>t.length*8+20)),right=22,top=18,bottom=38;
+ let w=Math.max(plot.clientWidth,left+right+n*(bar?Math.max(m*6,21):7)),h=plot.clientHeight-(w>plot.clientWidth?14:0);
+ if(h<80||w<90)return;
+ let width=w-left-right,height=h-top-bottom,step=width/(bar||n===1?n:n-1);
+ let X=i=>left+step*(i+((bar||n===1) ? .5 : 0)),Y=v=>top+(hi-v)/(hi-lo)*height;
+ let parts=['<svg xmlns="http://www.w3.org/2000/svg" class="graph" width="'+w+'" height="'+h+'" role="img" aria-label="'+esc($('title').textContent)+'" font-family="Arial,Malgun Gothic,sans-serif" font-size="13" fill="#68758b"><defs><linearGradient id="shade'+index+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+colors[0]+'" stop-opacity=".12"/><stop offset="1" stop-color="'+colors[0]+'" stop-opacity=".005"/></linearGradient></defs>'];
+ ts.forEach((v,i)=>parts.push('<path d="M'+left+' '+Y(v)+'H'+(w-right)+'" stroke="'+(v===0?'#d9dfec':'#e1e5ef')+'" '+(v===0?'':'stroke-dasharray="4 4"')+'/><text x="'+(left-13)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+labels[i]+'</text>'));
+ let longest=xs.reduce((len,v)=>Math.max(len,val(v).length),0);
+ let every=Math.max(1,Math.ceil(Math.min(152,Math.max(53,longest*9+14))/step)),limit=Math.max(3,Math.min(20,Math.floor(every*step/(kinds[s.x]==='date'?8:12))));
+ xs.forEach((v,i)=>{if(i%every)return;let a=val(v),t=a.length>limit?a.slice(0,limit-1)+'…':a;
+ parts.push('<text x="'+X(i)+'" y="'+(h-9)+'" text-anchor="'+(n>1&&X(i)+t.length*5>w?'end':n>1&&X(i)-t.length*5<0?'start':'middle')+'">'+esc(t)+'</text>')});
+ let groupWidth=Math.min(step*.71,95*m),bw=groupWidth/m;
+ gs.forEach((g,j)=>{
+ let path=[],circles=[],col=colors[j],first,last;
+ function segment(){
+ if(!path.length)return;let d='M'+path.join(' L');
+ if(j===0)parts.push('<path d="'+d+' L'+last+' '+Y(0)+' L'+first+' '+Y(0)+' Z" fill="url(#shade'+index+')"/>');
+ parts.push('<path d="'+d+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>');
+ if(path.length===1&&n>55)circles.push('<circle cx="'+first+'" cy="'+path[0].split(' ')[1]+'" r="3" fill="'+col+'"/>');path=[]
+ }
+ xs.forEach((x,i)=>{
+ let v=get(x,g);if(v===null){segment();return}
+ let px=X(i),py=Y(v);
+ if(bar){let width=Math.max(1,bw*.87),y=Math.min(Y(0),py);parts.push('<rect x="'+(px-groupWidth/2+j*bw+(bw-width)/2)+'" y="'+y+'" width="'+width+'" height="'+Math.abs(Y(0)-py)+'" rx="'+Math.min(4,width*.19)+'" fill="'+col+'"/>')}
+ else{if(!path.length)first=px;last=px;path.push(px+' '+py);if(n<=55)circles.push('<circle cx="'+px+'" cy="'+py+'" r="3.9" fill="white" stroke="'+col+'" stroke-width="2.4"/>')}
+ });
+ segment();parts.push(...circles)
+ });
+ plot.innerHTML=parts.join('')+'<g class="guide" pointer-events="none"></g></svg>';
+ let svg=plot.firstChild;
+ function position(e){
+ let rect=svg.getBoundingClientRect(),px=(e.clientX-rect.left)*w/rect.width,py=(e.clientY-rect.top)*h/rect.height;
+ let i=Math.min(n-1,Math.max(0,Math.round((px-X(0))/step))),j=-1;
+ if(bar){let z=(px-X(i)+groupWidth/2)/bw;if(z>=0&&z<m)j=Math.floor(z)}
+ else{let best=13;gs.forEach((g,k)=>{let v=get(xs[i],g),d=Math.abs(py-Y(v));if(v!==null&&d<best){best=d;j=k}})}
+ return {i,j}
+ }
+ svg.onpointermove=e=>{
+ let {i,j}=position(e),x=xs[i],tip=$('tip');
+ svg.lastChild.innerHTML='<path d="M'+X(i)+' '+top+'v'+height+'" stroke="#969fb4" stroke-dasharray="3 4"/>'+(bar?'':gs.map((g,k)=>get(x,g)===null?'':'<circle cx="'+X(i)+'" cy="'+Y(get(x,g))+'" r="5.5" fill="'+colors[k]+'" stroke="white" stroke-width="2"/>').join(''));
+ tip.innerHTML='<b>'+esc(val(x))+'</b>'+gs.map((g,k)=>'<div '+(k===j?'style="font-weight:bold"':'')+'><span class="dot" style="background:'+colors[k]+'"></span>'+esc(g===null?metric():val(g))+'<strong>'+f(get(x,g))+'</strong></div>').join('');
+ tip.hidden=false;tip.style.left=Math.max(6,e.clientX+tip.offsetWidth+19>innerWidth?e.clientX-tip.offsetWidth-15:e.clientX+15)+'px';tip.style.top=Math.max(6,Math.min(innerHeight-tip.offsetHeight-8,e.clientY-30))+'px'
+ };
+ svg.onpointerleave=()=>{$('tip').hidden=true;svg.lastChild.innerHTML=''};
+ if(editor)svg.onclick=e=>{let {i,j}=position(e);editor.pick(index,xs[i],gs[j])}
+}
+ if(editor)editor.decorate(record,index,title);
+ render();
+ let lastW=plot.clientWidth,lastH=plot.clientHeight;
+ record.obs=new ResizeObserver(()=>{
+ if(!tile.isConnected||s.tab==='cross'||record.blocked)return;
+ if(lastW!==plot.clientWidth||lastH!==plot.clientHeight){
+ lastW=plot.clientWidth;lastH=plot.clientHeight;graph()
+ }
+ });
+ record.obs.observe(plot);
+ return record
+}
+
+function parseCSV(text){
+ text=text.replace(/^\uFEFF/,'').replace(/^(?:[ \t]*\r?\n)+/,'');
+ let sep=',',start=text.match(/^sep=(.)\r?\n/i);
+ if(start){sep=start[1];text=text.slice(start[0].length)}
+ else{
+ let counts=new Map([['\t',0],[',',0],[';',0],['|',0]]),q=false;
+ for(const ch of text){if(ch==='"')q=!q;else if(!q){if(ch==='\n'||ch==='\r')break;if(counts.has(ch))counts.set(ch,counts.get(ch)+1)}}
+ let max=0;for(const [c,n] of counts)if(n>max){max=n;sep=c}
+ }
+ let out=[],row=[],a='',quoted=false;
+ for(let i=0;i<=text.length;i++){
+ let c=text[i];
+ if(quoted){if(c===undefined)throw Error('닫히지 않은 큰따옴표가 있습니다. CSV 형식을 확인해 주세요.');if(c==='"'){if(text[i+1]==='"'){a+='"';i++}else quoted=false}else a+=c}
+ else if(c==='"'&&!a)quoted=true;
+ else if(c===sep||c==='\r'||c==='\n'||c===undefined){
+ row.push(a.trim());a='';
+ if(c!==sep){if(row.some(v=>v!==''))out.push(row);row=[];if(c==='\r'&&text[i+1]==='\n')i++}
+ }else a+=c
+ }
+ if(out.length<2)throw Error('첫 행에 열 이름, 두 번째 행부터 데이터가 있는 CSV를 선택해 주세요.');
+ const heads=out.shift();let size=heads.length,short=0;
+ for(const row of out){if(row.length>size)throw Error('첫 행보다 열이 많은 행이 있습니다. 구분자와 따옴표를 확인해 주세요.');if(row.length<size){short++;while(row.length<size)row.push('')}}
+ let seen=new Set();
+ heads.forEach((v,i)=>{let base=v||'열 '+(i+1),name=base,n=2;while(seen.has(name))name=base+' ('+(n++)+')';seen.add(name);heads[i]=name});
+ return {heads,rows:out,short};
+}
+function decode(b){
+ let bytes=new Uint8Array(b),enc=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8';
+ try{return new TextDecoder(enc,{fatal:true}).decode(b)}catch{return new TextDecoder('euc-kr',{fatal:true}).decode(b)}
+}
+function projectedCSV(buf,needed){
+ let text=decode(buf);
+ if(!text.trim()||text.includes('\0')||/^\s*<(?:html|!doctype)/i.test(text))throw Error('CSV 파일을 확인하세요.');
+ let source=parseCSV(text);
+ if(source.short)throw Error('저장 중이거나 일부 행의 열 개수가 부족합니다.');
+ let order=needed.map(k=>source.heads.indexOf(k));
+ if(order.includes(-1))throw Error('필수 열이 없습니다. '+needed.filter((_,i)=>order[i]===-1).join(', '));
+ return source.rows.map(r=>order.map(i=>r[i]))
+}
+function restrictRows(d,input){
+ if(!d.restrictRows)return input;
+ return filteredRows(input,d.filters)
+}
+async function getCSV(needed){
+ const res=await fetch('./data.csv?version='+Date.now(),{cache:'no-store',credentials:'same-origin',mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(20000):undefined});
+ if(!res.ok)throw Error('data.csv 응답 오류 ('+res.status+')');
+ return projectedCSV(await res.arrayBuffer(),needed)
+}
+function updateRecords(fresh){
+ rows=fresh;cache.clear();
+
+ drawFilters();apply()
+}
+// Only keep the explicitly exported CSV file handle in the current browser.
+function csvLink(key,record){
+ if(!key||location.protocol!=='file:')return Promise.resolve(null);
+ return new Promise(resolve=>{
+  let db,finished=false;
+  const end=value=>{if(finished)return;finished=true;clearTimeout(timer);db?.close();resolve(value)};
+  const timer=setTimeout(()=>end(null),2000);
+  try{
+   const open=window.indexedDB.open('Plotdesk-local-links',1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('csv');
+   open.onerror=open.onblocked=()=>end(null);
+   open.onsuccess=()=>{
+    db=open.result;if(finished){db.close();return}
+    try{
+     const tx=db.transaction('csv',record?'readwrite':'readonly'),store=tx.objectStore('csv');
+     const req=record?store.put(record,key):store.get(key);
+     tx.oncomplete=()=>end(record?true:req.result);
+     tx.onabort=tx.onerror=()=>end(null)
+    }catch{end(null)}
+   }
+  }catch{end(null)}
+ })
+}
+function liveView(d){
+ const local=location.protocol==='file:',note=$('liveNote'),retry=$('retry'),connect=$('connect'),bar=$('connection');
+ const manual=$('manualCSV'),picker=$('csvFile'),allow=$('permitCSV');
+ const every=local?5:30;
+ let handle=null,loaded=false,previous=null,busy=false,latest='',state='',saved=null,generation=0;
+ $('boardTitle').textContent=d.name;
+ function tell(text,bad=false){note.textContent=text;note.classList.toggle('problem',bad)}
+ function fail(msg){tell(msg+(loaded?' · '+(state==='snapshot'?'저장본':'마지막 정상 데이터')+' 표시 중 ('+latest+')':''),true)}
+ function paint(fresh){
+  if(!loaded){
+   startFixed({...d,rows:fresh});loaded=true;bar.classList.remove('awaiting')
+  }else updateRecords(fresh)
+ }
+ if(d.rows.length){
+  paint(d.rows);state='snapshot';latest=d.savedAt?new Date(d.savedAt).toLocaleString('ko-KR'):'FIX 저장 시점';
+  tell('저장본 · '+latest+(local?' · 최신 데이터는 CSV를 연결하세요.':' · data.csv 확인 중…'))
+ }else{
+  bar.classList.add('awaiting');
+  if(local)tell('data.csv를 선택하거나 화면에 끌어 놓으세요.')
+ }
+ function disable(on){
+  for(const el of [retry,connect,manual,allow])el.disabled=on
+ }
+ async function refresh(manualFile){
+  if(busy||local&&!handle&&!manualFile)return;
+  busy=true;disable(true);
+  try{
+   const file=local?(manualFile||await handle.getFile()):null;
+   const fresh=restrictRows(d,local?projectedCSV(await file.arrayBuffer(),d.heads):await getCSV(d.heads));
+   const sig=JSON.stringify(fresh),now=new Date().toLocaleTimeString('ko-KR');
+   if(sig!==previous||state==='snapshot'){
+    paint(fresh);previous=sig;latest=now
+   }
+   state=manualFile?'manual':'live';
+   tell((manualFile?'직접 불러옴':'자동 갱신 중')+' · '+(file?file.name:'data.csv')+' · '+f(fresh.length)+'행 · 반영 '+latest+(manualFile?' · 변경 후 다시 선택하세요.':' · 확인 '+now+' · '+every+'초 간격'))
+  }catch(e){
+   let msg=e.message||'파일을 불러오지 못했습니다.';
+   if(local&&['NotAllowedError','SecurityError','NotFoundError','NotReadableError'].includes(e.name))msg='CSV 읽기 실패 · 저장이 끝난 뒤 파일을 다시 연결하거나 직접 선택하세요.';
+   if(e.name==='TypeError')msg=local?'파일의 문자 인코딩과 읽기 권한을 확인하세요.':'같은 폴더의 data.csv와 사내망 접근 권한을 확인하세요.';
+   fail(msg)
+  }finally{busy=false;disable(false)}
+ }
+ retry.onclick=()=>refresh();
+ if(local){
+  retry.hidden=true;manual.hidden=false;
+  const supported=typeof window.showOpenFilePicker==='function';
+  connect.hidden=!supported;
+  if(!supported)tell((loaded?'저장본 · '+latest+' · ':'')+'CSV를 직접 선택하거나 끌어 놓으세요. 변경 후 다시 선택해야 합니다.');
+  function useFile(file){
+   if(!file||busy)return;
+   generation++;handle=null;allow.hidden=true;retry.hidden=true;connect.textContent='CSV 자동 연결';
+   return refresh(file)
+  }
+  manual.onclick=()=>picker.click();
+  picker.onchange=()=>{const file=picker.files[0];picker.value='';return useFile(file)};
+  document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
+  document.addEventListener('drop',e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();useFile(e.dataTransfer.files[0])});
+  async function watch(fileHandle){
+   handle=fileHandle;retry.hidden=false;allow.hidden=true;connect.textContent='CSV 변경';previous=null;
+   await refresh()
+  }
+  connect.onclick=async()=>{
+   ++generation;disable(true);
+   try{
+    const [next]=await window.showOpenFilePicker({multiple:false,types:[{description:'CSV 데이터',accept:{'text/csv':['.csv','.tsv','.txt']}}]});
+    await watch(next)
+   }catch(e){if(e.name!=='AbortError')fail('자동 연결을 사용할 수 없습니다. CSV 직접 선택을 눌러 주세요.')}
+   finally{disable(false)}
+  };
+  allow.onclick=async()=>{
+   ++generation;disable(true);
+   try{
+    if(await saved.requestPermission({mode:'read'})==='granted')await watch(saved);
+    else fail('읽기 권한을 받지 못했습니다. CSV 직접 선택을 눌러 주세요.')
+   }catch{fail('기존 연결을 복원할 수 없습니다. CSV를 다시 선택하세요.')}
+   finally{disable(false)}
+  };
+  async function reconnect(){
+   if(!d.linkKey)return;
+   try{
+    const link=await csvLink(d.linkKey);
+    if(generation||!link?.file||link.file.name!=='data.csv')return;
+    const path=decodeURIComponent(location.pathname).split('/').slice(-2);
+    if(path[0]!==link.folder||path[1]!=='index.html')return;
+    const permission=await link.file.queryPermission({mode:'read'});
+    if(generation)return;
+    if(permission==='granted')return watch(link.file);
+    if(permission==='prompt'){
+     saved=link.file;allow.hidden=false;
+     tell((loaded?'저장본 · '+latest+' · ':'')+'함께 저장한 data.csv를 읽으려면 연결을 허용하세요.')
+    }
+   }catch{}
+  }
+  reconnect()
+ }else refresh();
+ function check(){if(!document.hidden&&(!local||handle&&!connect.disabled))return refresh()}
+ setInterval(check,every*1000);
+ document.addEventListener('visibilitychange',check)
+}
+
+const plotData=JSON.parse(document.getElementById("data").textContent);if(plotData.source)liveView(plotData);else startFixed(plotData);</script></body></html>
