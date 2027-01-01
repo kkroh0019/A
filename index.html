@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; img-src &apos;self&apos; blob: data:; base-uri &apos;none&apos;; form-action &apos;none&apos;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YIELD TABLE</title><style>*{box-sizing:border-box}
+<html lang="ko"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; img-src &apos;self&apos; blob: data:; base-uri &apos;none&apos;; form-action &apos;none&apos;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOT EDS STATUS</title><style>*{box-sizing:border-box}
 :root{--ink:#192235;--muted:#67748a;--border:#e2e6ee;--violet:#6548ec;--soft:#f0edff;--p:clamp(16px,1.8vw,32px);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;color:var(--ink);background:#f5f7fb}
 body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;font-size:14px;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:transparent;padding:9px 13px;font-weight:600;white-space:nowrap}button:hover{background:#f2f4fa}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #937dff;outline-offset:1px}
 svg{display:block;flex:none}.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -403,8 +403,8 @@ table.pivot th, table.pivot td {
 .viewer #board .tile .charttop.title-hidden{display:none}
 .chartMenu.copyMenu{width:100px}
 </style></head>
-<body><main class="viewer"><div class="dashboardHeading"><h1 id="boardTitle"></h1><div id="connection" style="text-align:right"><span id="liveNote" role="status"></span></div></div><section id="filterbar" class="card" hidden><div id="filters"></div><select id="add" aria-label="필터 추가"></select><button id="clear" class="icon" title="필터 초기화" aria-label="필터 초기화"></button></section><div id="surface"><div id="board"></div></div></main><div id="tip" hidden></div>
-<script id="data" type="application/json">{"name":"YIELD TABLE","titleStyle":{},"dashboardMargins":{"top":23,"right":11,"bottom":23,"left":11},"theme":{"name":"오션 블루","accent":"#2262cf","bg":"#eff5fc","palette":["#2563eb","#07aaa7","#7748c9","#f39b36","#dc527f","#8c6ac4","#80a02b","#b97351","#d3ab13","#3492a7","#e35448","#435379"]},"paperWidth":1499,"charts":[{"x":2,"y":3,"group":6,"trellis":-1,"agg":"distinct","overrides":{},"left":730,"top":0,"title":"AA","w":769,"h":312,"hideTitle":false,"extraRows":[1],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[],"trellisReverse":0,"period":"raw","timeParts":[],"tab":"cross","nameAxis":"col","namePosition":1,"measures":[{"field":3,"agg":"distinct","name":"LOT"},{"field":0,"agg":"avg","name":"YIELD","digits":1}],"hideAxes":true,"rowCondition":"","columnWidths":{"value":81,"header:0":78,"header:1":85},"pivotTitleSize":20,"pivotHeaderSize":15,"pivotValueSize":15,"numberFormat":null,"rowHeights":{"thead":41,"tbody":30},"rowAliases":{"1":"STEP","2":"제품"},"rowFormulas":{},"colAliases":{},"colFormulas":{}},{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":730,"top":325,"title":"","w":769,"h":308,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS"],"w":529,"h":516,"left":185,"top":0}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"1":[]},"sheets":[{"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"1":[]},"name":"YIELD","filterGroups":[{"id":1,"w":175.1999969482422,"h":634.3999786376953,"left":0,"top":0,"textArea":true,"text":"ROOT_LOT_ID 입력","textStyle":{"size":16,"bold":true,"color":"#25334a","align":"left"},"layer":0}],"charts":[{"x":2,"y":3,"group":6,"trellis":-1,"agg":"distinct","overrides":{},"left":730,"top":0,"title":"AA","w":769,"h":312,"hideTitle":false,"extraRows":[1],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[],"trellisReverse":0,"period":"raw","timeParts":[],"tab":"cross","nameAxis":"col","namePosition":1,"measures":[{"field":3,"agg":"distinct","name":"LOT"},{"field":0,"agg":"avg","name":"YIELD","digits":1}],"hideAxes":true,"rowCondition":"","columnWidths":{"value":81,"header:0":78,"header:1":85},"pivotTitleSize":20,"pivotHeaderSize":15,"pivotValueSize":15,"numberFormat":null,"rowHeights":{"thead":41,"tbody":30},"rowAliases":{"1":"STEP","2":"제품"},"rowFormulas":{},"colAliases":{},"colFormulas":{}},{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":730,"top":325,"title":"","w":769,"h":308,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS"],"w":529,"h":516,"left":185,"top":0}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"paperWidth":1499,"active":2}],"currentSheet":0,"sharedFilters":true,"markLinks":[{"left":0,"right":1,"pairs":[{"left":"ROOT_LOT_ID","right":"ROOT_LOT_ID"}]}],"heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"rows":[],"databases":[{"id":0,"name":"YIELD_AAA_EZZ_EDS_P_C.csv","fileName":"YIELD_AAA_EZZ_EDS_P_C.csv","heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"initialAxes":{"x":2,"y":3,"group":1,"agg":"distinct"}},{"id":1,"name":"lot_tracking_v2.csv","fileName":"lot_tracking_v2.csv","heads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가"],"kinds":["text","num","text","text","num","text","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null}],"refreshSeconds":60,"savedAt":"2027-01-01T11:46:00.151Z","source":"YIELD_AAA_EZZ_EDS_P_C.csv","restrictRows":false,"linkKey":"36439b8b-bd21-489c-bd0a-8bff9d84d8de"}</script>
+<body><main class="viewer"><div class="dashboardHeading"><h1 id="boardTitle"></h1><div id="connection" style="text-align:right"><span id="liveNote" role="status"></span> <button id="refreshData" class="outline" type="button">새로고침</button></div></div><section id="filterbar" class="card" hidden><div id="filters"></div><select id="add" aria-label="필터 추가"></select><button id="clear" class="icon" title="필터 초기화" aria-label="필터 초기화"></button></section><div id="surface"><div id="board"></div></div></main><div id="tip" hidden></div>
+<script id="data" type="application/json">{"name":"LOT EDS STATUS","titleStyle":{},"dashboardMargins":{"top":23,"right":11,"bottom":23,"left":11},"theme":{"name":"오션 블루","accent":"#2262cf","bg":"#eff5fc","palette":["#2563eb","#07aaa7","#7748c9","#f39b36","#dc527f","#8c6ac4","#80a02b","#b97351","#d3ab13","#3492a7","#e35448","#435379"]},"paperWidth":1499,"charts":[{"x":3,"y":0,"group":1,"trellis":-1,"agg":"avg","overrides":{},"left":781,"top":0,"title":"AA","w":718,"h":334,"hideTitle":false,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[],"trellisReverse":0,"period":"raw","timeParts":[],"tab":"cross","nameAxis":"col","namePosition":1,"measures":[{"field":0,"agg":"avg","name":"YIELD","digits":1},{"field":4,"agg":"count","name":"측정매수"}],"hideAxes":true,"rowCondition":"[평가]=\"평가\"","columnWidths":{"value":125,"header:0":154,"header:1":85},"pivotTitleSize":20,"pivotHeaderSize":15,"pivotValueSize":15,"numberFormat":null,"rowHeights":{"thead":41,"tbody":26},"rowAliases":{},"rowFormulas":{},"colAliases":{},"colFormulas":{},"dbId":0},{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":781,"top":344,"title":"","w":718,"h":289,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS"],"w":619,"h":633,"left":151,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":90,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":29}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":111,"h":396},"clipboard":false,"groupId":1}]],"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":111,"h":396},"clipboard":false,"groupId":1}]],"1":[]},"sheets":[{"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]]},"name":"YIELD","filterGroups":[{"id":1,"w":142.39999389648438,"h":634.3999786376953,"left":0,"top":0,"textArea":true,"text":"ROOT_LOT_ID 입력","textStyle":{"size":16,"bold":true,"color":"#25334a","align":"left"},"layer":0}],"charts":[{"x":3,"y":0,"group":1,"trellis":-1,"agg":"avg","overrides":{},"left":781,"top":0,"title":"AA","w":718,"h":334,"hideTitle":false,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[],"trellisReverse":0,"period":"raw","timeParts":[],"tab":"cross","nameAxis":"col","namePosition":1,"measures":[{"field":0,"agg":"avg","name":"YIELD","digits":1},{"field":4,"agg":"count","name":"측정매수"}],"hideAxes":true,"rowCondition":"[평가]=\"평가\"","columnWidths":{"value":125,"header:0":154,"header:1":85},"pivotTitleSize":20,"pivotHeaderSize":15,"pivotValueSize":15,"numberFormat":null,"rowHeights":{"thead":41,"tbody":26},"rowAliases":{},"rowFormulas":{},"colAliases":{},"colFormulas":{},"dbId":0},{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":781,"top":344,"title":"","w":718,"h":289,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS"],"w":619,"h":633,"left":151,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":90,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":29}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"paperWidth":1499,"active":2}],"currentSheet":0,"sharedFilters":true,"markLinks":[],"heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":126},"ownerId":0}],"rows":[],"databases":[{"id":0,"name":"eds.csv","sourceId":null,"fileName":"eds.csv","heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"steps":[],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":126},"ownerId":0}],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"initialAxes":null},{"id":1,"name":"lot","sourceId":null,"fileName":"lot.csv","heads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가"],"kinds":["text","num","text","text","num","text","text"],"steps":[],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null}],"savedAt":"2027-01-01T12:37:06.121Z","source":"eds.csv","restrictRows":false,"linkKey":"f5dac425-5d9f-4f76-b116-f079a0ef5d6d"}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2529,22 +2529,103 @@ function card(s,index){
 function renderDataTable(plot,chart,input){
  const fields=chart.tableFields.map(name=>heads.indexOf(name)).filter(i=>i>=0);
  if(!fields.length){plot.innerHTML='<div class="empty">열을 선택하세요.</div>';return}
- const height=Math.ceil((chart.bodySize||13)*1.5)+10;
- const headerHeight=Math.ceil((chart.headerSize||13)*1.5)+10;
+ let height=chart.tableRowHeight??Math.ceil((chart.bodySize||13)*1.5)+10;
+ let headerHeight=chart.tableHeaderHeight??Math.ceil((chart.headerSize||13)*1.5)+10;
  const grid=document.createElement('div');
- const widths=fields.map(i=>Math.max(110,Math.ceil(heads[i].length*(chart.headerSize||13)*.8)+32)+'px').join(' ');
+ const widths=fields.map(i=>chart.tableWidths?.[heads[i]]??Math.max(110,Math.ceil(heads[i].length*(chart.headerSize||13)*.8)+32));
+ const columns=()=>widths.map(width=>width+'px').join(' ');
  grid.style.cssText='width:max-content;min-width:100%;position:relative;height:'+(headerHeight+input.length*height)+'px';
+ grid.style.setProperty('--table-columns',columns());
  plot.style.overflow='auto';plot.replaceChildren(grid);
  const header=document.createElement('div');
- const rowStyle='display:grid;grid-template-columns:'+widths+';min-width:100%;width:max-content;text-align:center;';
+ const rowStyle='display:grid;grid-template-columns:var(--table-columns);min-width:100%;width:max-content;text-align:center;';
  header.style.cssText=rowStyle+'position:sticky;top:0;z-index:1;background:#eef0f6;font-weight:600;font-size:'+(chart.headerSize||13)+'px;height:'+headerHeight+'px';
  const cell=(row,value)=>{
   const node=document.createElement('span');node.textContent=value;node.title=value;
   node.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px;border-right:1px solid #dce0ea;border-bottom:1px solid #dce0ea';
+  node.style.display='block';
+  node.style.paddingBlock='0';
+  node.style.lineHeight='inherit';
   row.append(node);
  };
- fields.forEach(i=>cell(header,heads[i]));grid.append(header);
+ fields.forEach((id,index)=>{
+  const name=heads[id];
+  cell(header,name);
+  if(!editor)return;
+  const heading=header.lastElementChild;
+  heading.style.position='relative';
+  const handle=document.createElement('span');
+  handle.className='tableResize';
+  handle.title='열 너비 조절';
+  handle.style.cssText='position:absolute;right:0;top:0;bottom:0;width:9px;cursor:ew-resize;touch-action:none;user-select:none';
+  handle.onpointerdown=event=>{
+   if(event.button!==0)return;
+   event.preventDefault();event.stopPropagation();
+   const before=snapshot(),start=event.clientX,initial=widths[index];
+   handle.setPointerCapture(event.pointerId);
+   handle.onpointermove=move=>{
+    widths[index]=clamp(Math.round(initial+move.clientX-start),32,3000);
+    grid.style.setProperty('--table-columns',columns());
+   };
+   handle.onpointerup=handle.onpointercancel=end=>{
+    handle.onpointermove=null;
+    if(end.type==='pointercancel'){
+     widths[index]=initial;grid.style.setProperty('--table-columns',columns());return;
+    }
+    if(widths[index]===initial)return;
+    chart.tableWidths={...chart.tableWidths,[name]:widths[index]};
+    remember(before);
+   };
+  };
+  handle.ondblclick=event=>event.stopPropagation();
+  heading.append(handle);
+ });grid.append(header);
  const body=document.createElement('div');body.style.position='absolute';body.style.fontSize=(chart.bodySize||13)+'px';grid.append(body);
+ function sizeRows(){
+  header.style.height=headerHeight+'px';
+  header.style.lineHeight=headerHeight+'px';
+  body.style.lineHeight=height+'px';
+  grid.style.height=(headerHeight+input.length*height)+'px';
+ }
+ sizeRows();
+ if(editor){
+  let drag=null;
+  function boundary(event){
+   if(event.target.closest('.tableResize'))return null;
+   const row=event.target.closest('span')?.parentElement;
+   if(!row||row!==header&&row.parentElement!==body)return null;
+   const rect=row.getBoundingClientRect();
+   if(rect.bottom-event.clientY>6||event.clientY>rect.bottom)return null;
+   return row===header?'tableHeaderHeight':'tableRowHeight';
+  }
+  plot.addEventListener('pointermove',event=>{
+   if(!drag){plot.style.cursor=boundary(event)?'ns-resize':'';return}
+   if(event.pointerId!==drag.id)return;
+   const value=clamp(Math.round(drag.initial+event.clientY-drag.start),20,160);
+   if(drag.key==='tableHeaderHeight')headerHeight=value;else height=value;
+   sizeRows();paint();
+  });
+  plot.addEventListener('pointerdown',event=>{
+   const key=boundary(event);
+   if(!key||event.button!==0)return;
+   event.preventDefault();event.stopPropagation();
+   drag={key,id:event.pointerId,start:event.clientY,before:snapshot(),initial:key==='tableHeaderHeight'?headerHeight:height};
+   plot.setPointerCapture(event.pointerId);
+  },true);
+  function finish(event){
+   if(!drag||drag.id!==event.pointerId)return;
+   const {key,initial,before}=drag;
+   drag=null;plot.style.cursor='';
+   if(event.type==='pointercancel'){
+    if(key==='tableHeaderHeight')headerHeight=initial;else height=initial;
+    sizeRows();paint();return;
+   }
+   const value=key==='tableHeaderHeight'?headerHeight:height;
+   if(value!==initial){chart[key]=value;remember(before)}
+  }
+  plot.addEventListener('pointerup',finish);
+  plot.addEventListener('pointercancel',finish);
+ }
  const owner=currentDatabase;
  const format=fields.map(i=>{
   const digits=chart.tableDigits?.[heads[i]],numericField=kinds[i]==='num';
@@ -3554,7 +3635,7 @@ let legendRules=[];
 let databases=[], currentDatabase=null, markLinks=[];
 const databaseFor=chart=>databases.find(db=>db.id===(chart?.dbId??0))||databases[0];
 function makeDatabase(data,id){
- return {id,name:data.name, fileName:data.fileName||data.name, heads:data.heads,rows:data.rows,kinds:data.kinds,
+ return {id,name:data.name,steps:data.steps||[],baseHeads:data.baseHeads||data.heads,baseKinds:data.baseKinds||data.kinds,baseRows:data.rows,sourceId:data.sourceId??null,fileName:data.fileName||data.name, heads:data.heads,rows:data.rows,kinds:data.kinds,
   legendRules:data.legendRules||[], columnProperties:data.columnProperties||{},filters:new Map(data.filters||[]),
   cache:new Map(),formulaCache:new Map(),namedMarks:new Map(),markedRows:new Set(),filtered:data.rows,
   sourceCSV:null, initialAxes:data.initialAxes||null};
@@ -3576,8 +3657,14 @@ function inDatabase(db,action){
 }
 function initDatabases(d){
  currentDatabase=null;
- const list=d.databases?.length?d.databases:[{...d,name:d.activeFile||d.source||'data.csv',fileName:d.activeFile||d.source||'data.csv'}];
+ const list=d.databases?.length?d.databases:[{...d,name:d.activeFile||d.source||'data.csv',fileName:d.fileName||d.source||d.activeFile||'data.csv'}];
  databases=list.map((item,i)=>makeDatabase(item,item.id??i));
+ for(const db of databases)if(db.sourceId!=null){
+  const source=databaseById(db.sourceId);
+  if(!source)throw Error('원본 DB를 확인하세요.');
+  db.rows=source.rows;db.filtered=db.rows;
+ }
+ if(databases.some(db=>db.steps.length||db.sourceId!=null))rebuildSources();
  for(const db of databases)for(const rule of db.legendRules)rule.ownerId??=db.id;
  markLinks=structuredClone(d.markLinks||[]);
  useDatabase(databases[0]);
@@ -3598,8 +3685,9 @@ function clearDatabaseMarks(){
 }
 function databaseDetails(includeRows=true){
  saveDatabaseContext();
- return databases.map(db=>({id:db.id,name:db.name,fileName:db.fileName,heads:db.heads,kinds:db.kinds,
-  rows:includeRows?db.rows:[],legendRules:db.legendRules,columnProperties:db.columnProperties,initialAxes:db.initialAxes}));
+ return databases.map(db=>({id:db.id,name:db.name,sourceId:db.sourceId,fileName:db.fileName,heads:db.heads,kinds:db.kinds,
+  steps:db.steps,baseHeads:db.steps.length?db.baseHeads:undefined,baseKinds:db.steps.length?db.baseKinds:undefined,
+  rows:includeRows&&db.sourceId==null?(db.steps.length?db.baseRows:db.rows):[],legendRules:db.legendRules,columnProperties:db.columnProperties,initialAxes:db.initialAxes}));
 }
 function databaseLabel(db){return db?.name||'CSV'}
 function databaseOptions(selected){
@@ -3608,6 +3696,88 @@ function databaseOptions(selected){
 function databaseById(id){return databases.find(db=>db.id===Number(id))}
 function filterStateSignature(){return JSON.stringify(filterBanks())}
 
+function combineData(left,right,step){
+ const heads=[...left.heads],kinds=[...left.kinds];
+ const indexes=names=>names.map(name=>{
+  const id=right.heads.indexOf(name);
+  if(id<0)throw Error('추가할 DB에 없는 열 · '+name);
+  return id;
+ });
+ if(step.type==='rows'){
+  const mapping=step.mapping.map(pair=>[left.heads.indexOf(pair.left),right.heads.indexOf(pair.right)]);
+  if(mapping.some(pair=>pair.includes(-1)))throw Error('행 추가에 사용한 열을 확인하세요.');
+  const matched=new Set(mapping.map(pair=>pair[1]));
+  for(const [i,name] of right.heads.entries()){
+   if(matched.has(i))continue;
+   let alias=name,n=2;
+   while(heads.includes(alias))alias=name+'_'+n++;
+   mapping.push([heads.length,i]);heads.push(alias);kinds.push(right.kinds[i]);
+  }
+  const rows=left.rows.map(row=>row.concat(Array(heads.length-row.length).fill('')));
+  for(const row of right.rows){
+   const output=Array(heads.length).fill('');
+   for(const [a,b] of mapping)output[a]=row[b];
+   rows.push(output);
+  }
+  return {heads,kinds,rows};
+ }
+ const a=step.pairs.map(pair=>left.heads.indexOf(pair.left)),b=indexes(step.pairs.map(pair=>pair.right));
+ if(!a.length||a.includes(-1))throw Error('연결 기준 열을 확인하세요.');
+ const selected=indexes(step.columns);
+ for(const i of selected){
+  const name=right.heads[i];
+  let alias=name,n=2;
+  while(heads.includes(alias))alias=name+'_'+n++;
+  heads.push(alias);kinds.push(right.kinds[i]);
+ }
+ const key=(row,ids)=>JSON.stringify(ids.map(i=>row[i]));
+ const lookup=new Map(),used=new Set(),rows=[];
+ for(const row of right.rows){
+  const id=key(row,b);
+  if(!lookup.has(id))lookup.set(id,[]);
+  lookup.get(id).push(row);
+ }
+ const empty=Array(selected.length).fill('');
+ for(const row of left.rows){
+  const id=key(row,a),matches=lookup.get(id);
+  if(matches){
+   used.add(id);
+   for(const match of matches)rows.push(row.concat(selected.map(i=>match[i])));
+  }else if(['left','outer'].includes(step.mode))rows.push(row.concat(empty));
+ }
+ if(['right','outer'].includes(step.mode))for(const row of right.rows){
+  if(used.has(key(row,b)))continue;
+  const output=Array(left.heads.length).fill('');
+  a.forEach((id,i)=>output[id]=row[b[i]]);
+  rows.push(output.concat(selected.map(i=>row[i])));
+ }
+ return {heads,kinds,rows};
+}
+function rebuildSources(replacement=null){
+ const results=new Map(),visiting=new Set();
+ function resolve(db){
+  if(replacement?.id===db.id)db=replacement;
+  if(results.has(db.id))return results.get(db.id);
+  if(visiting.has(db.id))throw Error('순환 연결은 사용할 수 없습니다.');
+  visiting.add(db.id);
+  let result=db.sourceId==null?{heads:db.steps.length?db.baseHeads:db.heads,kinds:db.steps.length?db.baseKinds:db.kinds,rows:db.steps.length?db.baseRows:db.rows}:resolve(databaseById(db.sourceId));
+  for(const step of db.steps){
+   const other=databaseById(step.dbId);
+   if(!other)throw Error('연결할 DB를 찾을 수 없습니다.');
+   result=combineData(result,resolve(other),step);
+  }
+  visiting.delete(db.id);results.set(db.id,result);return result;
+ }
+ for(const db of databases)resolve(db);
+ if(replacement)return results;
+ for(const db of databases){
+  const result=results.get(db.id);
+  if(db.rows===result.rows&&db.heads===result.heads)continue;
+  Object.assign(db,{heads:[...result.heads],kinds:[...result.kinds],rows:result.rows,filtered:result.rows});
+  db.cache.clear();db.formulaCache.clear();
+ }
+ if(currentDatabase)({heads,rows,kinds,filtered}=currentDatabase);
+}
 function projectedColumns(source,needed,rules){
  const columns=needed.map(name=>{
   const rule=rules.find(r=>r.name===name);
@@ -3663,45 +3833,51 @@ function csvLink(key,record){
  })
 }
 function liveView(d){
- const note=$('liveNote'),local=location.protocol==='file:';
- const interval=Number.isInteger(d.refreshSeconds)&&d.refreshSeconds>0?d.refreshSeconds:60;
+ const note=$('liveNote'),local=location.protocol==='file:',button=$('refreshData');
  let busy=false,handles=null;
  const signatures=new Map();
  startFixed(d);
  async function refresh(){
-  if(busy||local&&!handles)return;
-  busy=true;
+  if(busy)return;
+  busy=true;button.disabled=true;button.textContent='불러오는 중…';
   try{
-   const updates=await Promise.all(databases.map(async db=>{
+   if(local&&!handles){
+    const link=await csvLink(d.linkKey);
+    const list=link?.files||(link?.file?{[d.source]:link.file}:null);
+    if(!list)throw Error('연결된 CSV를 선택하세요.');
+    for(const db of databases.filter(item=>item.sourceId==null)){
+     const file=list[db.fileName];
+     if(!file||await file.queryPermission({mode:'read'})!=='granted')throw Error('CSV 읽기 권한을 확인하세요.');
+    }
+    handles=list;
+   }
+   const updates=await Promise.all(databases.filter(db=>db.sourceId==null).map(async db=>{
     const file=local?await handles[db.fileName].getFile():null;
-    const source=file?{rows:projectedCSV(await file.arrayBuffer(),db.heads,db.legendRules),modified:file.lastModified}:await getCSV(db.heads,db.legendRules,db.fileName);
+    const fields=db.steps.length?db.baseHeads:db.heads;
+    const source=file?{rows:projectedCSV(await file.arrayBuffer(),fields,db.legendRules),modified:file.lastModified}:await getCSV(fields,db.legendRules,db.fileName);
     const fresh=d.restrictRows?inDatabase(db,()=>filteredRows(source.rows,d.dbFilters?.[db.id]||d.filters)):source.rows;
     return {db,fresh,signature:JSON.stringify(fresh),modified:source.modified};
    }));
    let changed=false,newest=null;
    for(const {db,fresh,signature,modified} of updates){
     if(signature!==signatures.get(db.id)){
+     db.baseRows=fresh;
      inDatabase(db,()=>{rows=fresh;db.rows=fresh;cache.clear();formulaCache.clear()});
+     for(const ref of databases.filter(item=>item.sourceId===db.id)){
+      inDatabase(ref,()=>{rows=fresh;ref.rows=fresh;cache.clear();formulaCache.clear()});
+     }
      signatures.set(db.id,signature);changed=true;
     }
     const time=modified?new Date(modified):null;
     if(time&&Number.isFinite(+time)&&(!newest||time>newest.time))newest={time,name:db.fileName};
    }
-   if(changed){clearDatabaseMarks();drawFilters();apply()}
-   note.textContent=newest?newest.name+' '+newest.time.toLocaleString('ko-KR'):'';
+   if(changed){if(databases.some(db=>db.steps.length||db.sourceId!=null))rebuildSources();clearDatabaseMarks();drawFilters();apply()}
+   note.textContent=newest?newest.name+' · 마지막 수정 '+newest.time.toLocaleString('ko-KR'):'데이터 로딩 완료';
   }catch(error){note.textContent='CSV 갱신 실패 · '+error.message}
-  finally{busy=false}
+  finally{busy=false;button.disabled=false;button.textContent='새로고침'}
  }
- if(local){
-  if(!d.linkKey)return;
-  csvLink(d.linkKey).then(async link=>{
-   const list=link?.files||(link?.file?{[d.source]:link.file}:null);
-   if(!list)return;
-   for(const db of databases)if(await list[db.fileName]?.queryPermission({mode:'read'})!=='granted')return;
-   handles=list;refresh();
-  }).catch(()=>{});
- }else refresh();
- setInterval(()=>{if(!document.hidden)refresh()},interval*1000);
+ button.onclick=refresh;
+ refresh();
 }
 
 
