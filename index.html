@@ -64,7 +64,7 @@ aside{padding:20px 18px;min-height:calc(100vh - 66px)}
 .sub{background:var(--soft);height:36px}.sub:hover{background:color-mix(in srgb,var(--violet) 15%,white)}
 .heading{gap:10px}.heading input{background:none;border:1px solid transparent;font-size:24px;font-weight:750;letter-spacing:-.8px;flex:1;min-width:0;color:var(--head);padding:4px 6px;border-radius:7px}
 .heading input:hover,.heading input:focus{background:white;border-color:var(--border);color:var(--ink)}
-main{gap:15px}#editor .top{padding-top:12px}#editor .config{margin-top:11px;padding-bottom:16px;border:none}
+main{gap:15px}
 #filterbar,#filters,.filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #filterbar{padding:13px var(--p)}#filters:empty{display:none}#filters{gap:12px 20px}.filter{margin:0;gap:8px;position:relative}.filter label{margin:0;max-width:160px}.filter select,.filter input{width:clamp(120px,11vw,205px);height:36px}.filter .icon{order:3;position:absolute;right:-3px;top:-7px;border:1px solid var(--border);border-radius:50%;width:17px;height:17px;background:white}
 .filter .icon svg{width:12px;height:12px}.filter>div{position:static}#clear{margin-left:auto}#fields{max-height:40vh}
@@ -187,35 +187,8 @@ main:not(.viewer) .tile.moving .charttop{cursor:grabbing}
 #syncState{background:#e8f9f3;color:#116b52;white-space:normal}
 .problem,#syncState.problem{color:#a83223;background:#fff1f0;border-radius:6px;padding:6px 10px}
 .full{width:100%;margin-top:10px;height:42px}.visit{display:block;color:var(--violet);padding:12px 0;font-weight:600}
-#modal:has(#dbManager,#pivotFields,#combineFields,#dbFilterForm,#leftDB,#chartDatabase){
- width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;box-sizing:border-box;overflow:auto;
-}
-#modal:has(#dbManager) #dbFlow{min-height:120px}
-.dbDetails{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);gap:24px;align-items:start}
-.dbDetails[hidden]{display:none}
-#dbHistory{display:grid;gap:10px;max-height:calc(100dvh - 300px);overflow:auto;padding:4px}
-.dbStep{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #dce3ef;border-radius:8px;padding:12px}
-.dbStep .grow{min-width:0;overflow-wrap:anywhere}
-.dbStep button{padding:6px 9px;flex-shrink:0}
-@media(max-width:750px){.dbDetails{grid-template-columns:1fr}}
-
-#modal:has(#pivotFields) #pivotFields{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
-#modal:has(#combineFields) #joinColumns{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-#modal:has(#tableFields){width:min(820px,94vw);max-width:94vw}
-#tableFields{display:grid;grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:14px;align-items:stretch}
-#tableFields>div{display:flex;flex-direction:column;gap:8px;min-width:0}
-#tableFields select{width:100%;height:clamp(180px,40vh,420px);flex:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:5px}
-#tableFields>div:last-child select{margin-top:calc(8px + 42px)}
-#tableFields input{height:42px;box-sizing:border-box}
-#tableFields option{padding:6px 8px}
-#tableFields input{width:100%;min-width:0}
-#fieldActions{justify-content:center}
-#fieldActions button{padding:9px 5px;border:1px solid #d5dbea;border-radius:6px;background:#f4f6fa;color:#34445d}
-#fieldActions button:disabled{opacity:.45}
-#fieldUp{margin-top:14px}
-@media(max-width:580px){#tableFields{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);gap:5px}#fieldActions button{font-size:12px}}
 #content{overflow-wrap:anywhere}#content .label{display:block;margin:16px 0;font-weight:600;font-size:14px}
-header{gap:10px}#saveEditor{white-space:nowrap}#web{color:var(--violet)}
+header{gap:10px}#web{color:var(--violet)}
 @media(max-width:1120px){header{height:auto;min-height:66px;flex-wrap:wrap;padding:10px}.source{order:5;width:100%;border-left:none;padding:0}}
 dialog:has(#scope){width:min(490px,95vw);max-height:94vh;overflow:auto}
 #scope{display:block;width:100%;padding:9px;margin-top:7px;border:1px solid var(--border);border-radius:8px;background:white}
@@ -367,8 +340,8 @@ table.pivot th, table.pivot td {
 .areaText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;min-height:24px}
 .filterGroup .groupBody>.filter{padding:8px;gap:8px}
 .filterGroup .groupBody>.filter .icon{right:0;top:0}
-.areaEditor{width:min(820px,92vw);height:min(680px,88vh);padding:16px;overflow:hidden}
-.areaEditor[open]{display:flex;flex-direction:column;gap:12px}
+
+
 .areaTools{gap:10px;flex-wrap:wrap}
 .areaTools input[type=number]{width:70px}
 .areaTools button[aria-pressed=true]{background:#ddd6fe}
@@ -431,7 +404,7 @@ table.pivot th, table.pivot td {
 .chartMenu.copyMenu{width:100px}
 </style></head>
 <body><main class="viewer"><div class="dashboardHeading"><h1 id="boardTitle"></h1><div id="connection" style="text-align:right"><span id="liveNote" role="status"></span> <button id="refreshData" class="outline" type="button">새로고침</button></div></div><section id="filterbar" class="card" hidden><div id="filters"></div><select id="add" aria-label="필터 추가"></select><button id="clear" class="icon" title="필터 초기화" aria-label="필터 초기화"></button></section><div id="surface"><div id="board"></div></div></main><div id="tip" hidden></div>
-<script id="data" type="application/json">{"name":"LOT EDS STATUS","titleStyle":{},"dashboardMargins":{"top":23,"right":11,"bottom":23,"left":11},"theme":{"name":"오션 블루","accent":"#2262cf","bg":"#eff5fc","palette":["#2563eb","#07aaa7","#7748c9","#f39b36","#dc527f","#8c6ac4","#80a02b","#b97351","#d3ab13","#3492a7","#e35448","#435379"]},"paperWidth":1499,"charts":[{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":204,"top":356,"title":"","w":1295,"h":300,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"w":1295,"h":356,"left":204,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":86,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":36,"titleSize":16,"headerSize":13,"bodySize":13,"tableDigits":{"EDS_P_YIELD":1,"EDS_C_YIELD":1},"hideAxes":true}],"filters":[[2,{"groupId":2,"clipboard":false,"areaPosition":{"x":0,"y":0},"areaSize":{"w":175,"h":330}}]],"dbFilters":{"0":[[2,{"groupId":2,"clipboard":false,"areaPosition":{"x":0,"y":0},"areaSize":{"w":175,"h":330}}]],"1":[],"2":[]},"sheets":[{"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"1":[],"2":[]},"name":"YIELD","filterGroups":[{"id":1,"w":196,"h":354.3999481201172,"left":0,"top":0,"textArea":true,"text":"ROOT_LOT_ID 입력","textStyle":{"size":16,"bold":true,"color":"#25334a","align":"left"},"layer":0},{"id":2,"w":200.8000030517578,"h":300,"left":0,"top":356.1999816894531,"textArea":true,"text":"","textStyle":{"size":16,"bold":false,"color":"#25334a","align":"left"},"layer":0}],"charts":[{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":204,"top":356,"title":"","w":1295,"h":300,"hideTitle":true,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"w":1295,"h":356,"left":204,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":86,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":36,"titleSize":16,"headerSize":13,"bodySize":13,"tableDigits":{"EDS_P_YIELD":1,"EDS_C_YIELD":1},"hideAxes":true}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"paperWidth":1499,"active":1}],"currentSheet":0,"sharedFilters":true,"markLinks":[],"heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":364},"ownerId":0}],"rows":[],"databases":[{"id":0,"name":"eds.csv","sourceId":null,"fileName":"eds.csv","heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"steps":[],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":364},"ownerId":0}],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"initialAxes":null},{"id":1,"name":"lot.csv","sourceId":null,"fileName":"lot.csv","heads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"kinds":["text","num","text","text","num","text","text","num","num","num","num","date"],"steps":[{"type":"columns","dbId":2,"mode":"left","pairs":[{"left":"ROOT_LOT_ID","right":"ROOT_LOT_ID"}],"columns":["EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"]}],"baseHeads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가"],"baseKinds":["text","num","text","text","num","text","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null},{"id":2,"name":"eds.csv 참조","sourceId":0,"fileName":"eds.csv","heads":["ROOT_LOT_ID","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"kinds":["text","num","num","num","num","date"],"steps":[{"type":"pivot","rows":["ROOT_LOT_ID"],"columns":["STEP_SEQ"],"values":[{"name":"YIELD","agg":"avg"},{"name":"WAFER_ID","agg":"count","alias":"CNT"}],"others":[{"name":"TKOUT_TIME","agg":"max"}]}],"baseHeads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"baseKinds":["num","text","text","text","num","date","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null}],"savedAt":"2027-01-01T14:04:52.591Z","source":"eds.csv","restrictRows":false,"linkKey":"fa49f823-de89-4641-baf3-2e3e7cc14920"}</script>
+<script id="data" type="application/json">{"name":"LOT EDS STATUS","titleStyle":{},"dashboardMargins":{"top":0,"right":11,"bottom":0,"left":11},"theme":{"name":"오션 블루","accent":"#2262cf","bg":"#eff5fc","palette":["#2563eb","#07aaa7","#7748c9","#f39b36","#dc527f","#8c6ac4","#80a02b","#b97351","#d3ab13","#3492a7","#e35448","#435379"]},"paperWidth":1499,"charts":[{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":204,"top":342,"title":"YIELD","w":1295,"h":300,"hideTitle":false,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"w":1295,"h":342,"left":204,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":86,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":36,"titleSize":16,"headerSize":13,"bodySize":13,"tableDigits":{"EDS_P_YIELD":1,"EDS_C_YIELD":1},"hideAxes":true}],"filters":[[2,{"groupId":2,"clipboard":false,"areaPosition":{"x":0,"y":0},"areaSize":{"w":175,"h":330}}]],"dbFilters":{"0":[[2,{"groupId":2,"clipboard":false,"areaPosition":{"x":0,"y":0},"areaSize":{"w":175,"h":330}}]],"1":[],"2":[]},"sheets":[{"dbFilters":{"0":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"1":[],"2":[]},"name":"YIELD","filterGroups":[{"id":1,"w":196,"h":342.3999481201172,"left":0,"top":0,"textArea":true,"text":"ROOT_LOT_ID 입력","textStyle":{"size":16,"bold":true,"color":"#25334a","align":"left"},"layer":0},{"id":2,"w":200.8000030517578,"h":300,"left":0,"top":341,"textArea":true,"text":"","textStyle":{"size":16,"bold":false,"color":"#25334a","align":"left"},"layer":0}],"charts":[{"x":5,"y":0,"group":6,"trellis":2,"agg":"avg","overrides":{"[\"group\",6,\"POR\"]":"#c6c7c7"},"left":204,"top":342,"title":"YIELD","w":1295,"h":300,"hideTitle":false,"extraRows":[],"extraCols":[],"rowTimeParts":{},"colTimeParts":{},"trellisFields":[2,1],"trellisReverse":0,"period":"raw","timeParts":["week"],"tab":"line","hideAxes":true,"rowCondition":"","rowHeights":{"tbody":33,"thead":48},"columnWidths":{"header":78,"value":129},"legendOrder":[],"groupSet":true,"panelRows":1,"titleSize":20,"xTickSize":13,"yTickSize":13,"axisSize":12,"legendSize":14,"labelSize":11,"labelDigits":1,"valueLabels":1,"columns":2,"dbId":0},{"tab":"table","dbId":1,"x":-1,"y":-1,"group":-1,"trellis":-1,"agg":"count","title":"LOT_STATUS","overrides":{},"tableFields":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"w":1295,"h":342,"left":204,"top":0,"tableWidths":{"WAFER_CNT":88,"STEP_DESC":86,"DELAY":72,"STEP_SEQ":86,"ROOT_LOT_ID":118},"rowCondition":"[평가]=\"평가\"","hideTitle":false,"tableRowHeight":36,"titleSize":16,"headerSize":13,"bodySize":13,"tableDigits":{"EDS_P_YIELD":1,"EDS_C_YIELD":1},"hideAxes":true}],"filters":[[2,{"any":["A"],"listAnchor":1,"areaPosition":{"x":0,"y":175},"areaSize":{"w":142,"h":396},"clipboard":false,"groupId":1}]],"paperWidth":1499,"active":0}],"currentSheet":0,"sharedFilters":true,"markLinks":[],"heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":364},"ownerId":0}],"rows":[],"databases":[{"id":0,"name":"eds.csv","sourceId":null,"fileName":"eds.csv","heads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"kinds":["num","text","text","text","num","date","text"],"steps":[],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":364},"ownerId":0}],"columnProperties":{"1":{"sort":"custom","order":["EDS_P","EDS_C"]}},"initialAxes":null},{"id":1,"name":"lot.csv","sourceId":null,"fileName":"lot.csv","heads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"kinds":["text","num","text","text","num","text","text","num","num","num","num","date"],"steps":[{"type":"columns","dbId":2,"mode":"left","pairs":[{"left":"ROOT_LOT_ID","right":"ROOT_LOT_ID"}],"columns":["EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"]}],"baseHeads":["ROOT_LOT_ID","WAFER_CNT","STEP_SEQ","STEP_DESC","DELAY","STATUS","평가"],"baseKinds":["text","num","text","text","num","text","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":145,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null},{"id":2,"name":"eds.csv 참조","sourceId":0,"fileName":"eds.csv","heads":["ROOT_LOT_ID","EDS_P_YIELD","EDS_P_CNT","EDS_C_YIELD","EDS_C_CNT","TKOUT_TIME"],"kinds":["text","num","num","num","num","date"],"steps":[{"type":"pivot","rows":["ROOT_LOT_ID"],"columns":["STEP_SEQ"],"values":[{"name":"YIELD","agg":"avg"},{"name":"WAFER_ID","agg":"count","alias":"CNT"}],"others":[{"name":"TKOUT_TIME","agg":"max"}]}],"baseHeads":["YIELD","STEP_SEQ","PROCESS_ID","ROOT_LOT_ID","WAFER_ID","TKOUT_TIME","평가"],"baseKinds":["num","text","text","text","num","date","text"],"rows":[],"legendRules":[{"name":"평가","field":"ROOT_LOT_ID","values":["AAA","AAB","AAC","AAD","AAE","GKL","GKM","GKN","GKO","GKP"],"areaId":1,"layout":{"x":0,"y":32,"w":109,"h":126},"ownerId":0}],"columnProperties":{},"initialAxes":null}],"savedAt":"2027-01-01T14:12:32.220Z","source":"eds.csv","restrictRows":false,"linkKey":"4ad5cfad-3a0d-4063-8373-26b247ce93fa"}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -519,7 +492,7 @@ function numeric(v){
  let n=Number(a.replaceAll(',',''));return Number.isFinite(n)?n:null
 }
 function options(arr,selected){return arr.map(([key,v])=>'<option value="'+esc(key)+'" '+(key===selected?'selected':'')+'>'+esc(v)+'</option>').join('')}
-let heads,rows,kinds,filters,charts,filtered,theme,editor=null,records=[],cache=new Map();
+let heads,rows,kinds,filters,charts,filtered,theme,records=[],cache=new Map();
 let columnProperties={};
 const alphabetical=new Intl.Collator('ko',{numeric:false});
 const columnFormats=new WeakMap(),columnRanks=new WeakMap();
@@ -776,8 +749,8 @@ let filterGroups=null;
 function sizePage(){
  const b=$('board'),surface=$('surface');
  const h=Math.max(0,...[...charts,...(filterGroups||[])].map(c=>c.top+c.h));
- b.style.width=paperWidth+'px';b.style.height=(h+(editor?96:0))+'px';
- if(!editor){
+ b.style.width=paperWidth+'px';b.style.height=(h)+'px';
+ {
  const width=surface.clientWidth||paperWidth;
  b.style.width=Math.max(width,paperWidth)+'px';
  let factor=Math.min(1,width/paperWidth);
@@ -795,7 +768,7 @@ function apply(){
  records=[];$('board').innerHTML='';
  sizePage();charts.forEach((c,i)=>records.push(card(c,i)));
  $('board').append(...groups);
- if(editor)editor.updated();else showMarks();
+ showMarks();
  restoreAreaScroll(groups,scroll);
  window.scrollTo(window.scrollX,pageScroll);
 }
@@ -804,169 +777,35 @@ function captureSheet(){
  const banks=filterBanks();
  const stored=sharedFilters?sheetStates[currentSheet]?.dbFilters??banks:banks;
  return {dbFilters:stored,name:sheetStates[currentSheet]?.name||'Sheet '+(currentSheet+1),
-  filterGroups:structuredClone(filterGroups),charts:structuredClone(charts),filters:stored[databases[0]?.id]||[],paperWidth,active:editor?active:0};
+  filterGroups:structuredClone(filterGroups),charts:structuredClone(charts),filters:stored[databases[0]?.id]||[],paperWidth,active:0};
 }
 function savedSheets(){
  return sheetStates.map((state,i)=>i===currentSheet?captureSheet():state);
 }
 function renderSheets(){
  if(!sheetStates.length)sheetStates.push(captureSheet());
- $('singleSheetAdd')?.remove();
+ 
  let bar=$('sheetTabs');
- if(!editor&&sheetStates.length===1){
+ if(sheetStates.length===1){
   bar?.remove();
   return;
  }
  if(!bar){
   bar=document.createElement('nav');bar.id='sheetTabs';
-  (editor?$('name').parentElement:$('boardTitle').parentElement).after(bar);
+  ($('boardTitle').parentElement).after(bar);
  }
  bar.hidden=sheetStates.length===1;
  bar.replaceChildren();
  
- let draggedSheet=null;
+ 
  sheetStates.forEach((state,i)=>{
   const button=document.createElement('button');
   button.textContent=state.name||'Sheet '+(i+1);
   button.className=i===currentSheet?'current':'outline';
   button.onclick=()=>switchSheet(i);
-  if(editor){
-   button.draggable=true;
-   button.ondragstart=e=>{
-    draggedSheet=i;
-    e.dataTransfer.setData('text/plain',button.textContent);
-    e.dataTransfer.effectAllowed='move';
-   };
-   button.ondragend=()=>{draggedSheet=null};
-   button.ondragover=e=>{if(draggedSheet!==null)e.preventDefault()};
-   button.ondrop=e=>{
-    if(draggedSheet===null)return;
-    e.preventDefault();
-    const rect=button.getBoundingClientRect();
-    const position=i+Number(e.clientX>rect.left+rect.width/2);
-    const target=position-Number(draggedSheet<position);
-    if(target===draggedSheet)return;
-    const before=snapshot();
-    sheetStates[currentSheet]=captureSheet();
-    const selected=sheetStates[currentSheet];
-    const [moved]=sheetStates.splice(draggedSheet,1);
-    sheetStates.splice(target,0,moved);
-    currentSheet=sheetStates.indexOf(selected);
-    remember(before);
-    renderSheets();
-   };
-   button.oncontextmenu=e=>{
-    e.preventDefault();
-    const menu=popup(e,'filterPopup');
-    popupAction(menu,'시트 복사',()=>{
-     menu.hidePopover();
-     const before=snapshot();
-     sheetStates[currentSheet]=captureSheet();
-     const copy=structuredClone(sheetStates[i]);
-     const base=button.textContent;
-     let number=2;
-     while(sheetStates.some(item=>item.name===base+' ('+number+')'))number++;
-     copy.name=base+' ('+number+')';
-     sheetStates.splice(i+1,0,copy);
-     switchSheet(i+1,false,true);
-     remember(before);
-    },'option');
-   };
-   button.title='더블클릭하여 시트 이름 변경';
-   button.ondblclick=()=>{
-    const input=document.createElement('input');
-    input.value=button.textContent;
-    input.setAttribute('aria-label','시트 이름');
-    input.style.width='150px';
-    button.replaceWith(input);
-    input.focus();
-    input.select();
-    let finished=false;
-    function finish(save){
-     if(finished)return;
-     finished=true;
-     const name=input.value.trim();
-     if(save&&name&&name!==state.name){
-      const before=snapshot();
-      state.name=name;
-      remember(before);
-     }
-     renderSheets();
-    }
-    input.onkeydown=event=>{
-     if(event.isComposing)return;
-     if(event.key==='Enter'||event.key==='Escape'){
-      event.preventDefault();
-      finish(event.key==='Enter');
-     }
-    };
-    input.onblur=()=>finish(true);
-   };
-  }
-  if(editor){
-   const tab=document.createElement('span');
-   tab.style.cssText='display:inline-flex;align-items:center;position:relative';
-   button.style.paddingRight='30px';
-   const close=document.createElement('button');
-   close.textContent='\u00d7';
-   close.setAttribute('aria-label',button.textContent+' \uc0ad\uc81c');
-   close.style.cssText='position:absolute;right:4px;padding:0;width:22px;height:22px;min-width:0;min-height:0;background:transparent;border:0;color:#555;font-size:18px';
-   close.oncontextmenu=button.oncontextmenu;
-   close.onclick=()=>{
-     const before=snapshot();
-     sheetStates[currentSheet]=captureSheet();
-     sheetStates.splice(i,1);
-     if(!sheetStates.length)sheetStates.push({name:'Sheet 1',charts:[],filters:[],filterGroups:[],paperWidth,active:0});
-     const next=i===currentSheet?Math.min(i,sheetStates.length-1):currentSheet-Number(i<currentSheet);
-     switchSheet(next,false,true);
-     remember(before);
-   };
-   tab.append(button,close);
-   bar.append(tab);
-  }else bar.append(button);
+  bar.append(button);
  });
- if(editor){
-  const add=document.createElement('button');
-  add.textContent='+ 시트 추가';add.className='outline';
-  add.onclick=()=>{
-   sheetStates[currentSheet]=captureSheet();
-   
-   const next=sheetStates.length;
-   let number=next+1;
-   while(sheetStates.some(sheet=>sheet.name==='Sheet '+number))number++;
-   sheetStates.push({name:'Sheet '+number,filterGroups:[],charts:[],filters:[],paperWidth,active:0});
-   switchSheet(next,false);
-  };
-  if(sheetStates.length===1){
-   add.id='singleSheetAdd';
-   add.style.marginLeft='auto';
-   $('columnProperties').before(add);
-  }else bar.append(add);
 
- }
- if(!editor)return;
- $('sheetScope')?.remove();
- const scope=document.createElement('select');
- scope.setAttribute('aria-label','필터 적용 범위');
- scope.add(new Option('시트별(필터 설정)','local'));
- scope.add(new Option('전체 시트 공통(필터 설정)','shared'));
- scope.value=sharedFilters?'shared':'local';
- scope.style.marginLeft=sheetStates.length===1?'0':'auto';
- scope.onchange=()=>{
-  sheetStates[currentSheet]=captureSheet();
-  sharedFilters=scope.value==='shared';
-  if(!sharedFilters){
-   restoreFilterBanks(sheetStates[currentSheet]);
-   drawFilters();apply();
-  }
- };
- $('columnProperties').before(scope);
- scope.id='sheetScope';
- scope.title='필터 적용 범위';
- const heading=$('name').parentElement;
- heading.insertBefore($('new'),scope);
- heading.insertBefore($('newTextArea'),scope);
- if($('singleSheetAdd'))scope.before($('singleSheetAdd'));
 }
 function switchSheet(index,save=true,keepHistory=false){
  const state=sheetStates[index];
@@ -978,9 +817,6 @@ function switchSheet(index,save=true,keepHistory=false){
  if(!sharedFilters)restoreFilterBanks(state);
  paperWidth=state.paperWidth;
  clearDatabaseMarks();
- if(editor){
-  active=state.active||0;focusRow=null;if(!keepHistory)clearHistory();
- }
  drawFilters();
  apply();renderSheets();
 }
@@ -999,24 +835,7 @@ function displayDashboardTitle(d){
  title.style.fontSize=(dashboardTitleStyle.size||24)+'px';
  title.style.fontWeight=dashboardTitleStyle.bold===false?'normal':'bold';
  title.hidden=!d.name;
- if(!editor)return;
- const heading=title.parentElement;
- heading.oncontextmenu=e=>{
-  if(e.target.closest('button,select'))return;
-  e.preventDefault();
-  const menu=popup(e,'filterPopup');
-  popupAction(menu,title.hidden?'제목 추가':'제목 설정',()=>{
-   menu.hidePopover();
-   modal('대시보드 제목','<input id="dashboardName" class="search" placeholder="제목"><label>글자 크기 <input id="dashboardSize" type="number" min="8" max="120"></label><label><input id="dashboardBold" type="checkbox"> BOLD</label>',[['적용',()=>{
-    title.value=$('dashboardName').value.trim();
-    displayDashboardTitle({name:title.value,titleStyle:{size:Math.max(8,Math.min(120,Number($('dashboardSize').value)||24)),bold:$('dashboardBold').checked}});
-   }]]);
-   $('dashboardName').value=title.value;
-   $('dashboardSize').value=dashboardTitleStyle.size||24;
-   $('dashboardBold').checked=dashboardTitleStyle.bold!==false;
-  },'option');
- };
- title.onchange=()=>{title.hidden=!title.value.trim()};
+
 }
 function startFixed(d){
  initDatabases(d);
@@ -1274,11 +1093,6 @@ function drawFilters(){
  filterSignature=filterStateSignature();
 }
 function buildFilterControls(db){
- if(editor){
-  $('add').style.display='none';
-  $('addLegend').style.display='none';
-  $('clear').hidden=true;
- }
  for(const rule of legendRules){
   if(rule.ownerId!=null&&rule.ownerId!==db.id)continue;
   const box=document.createElement('div');
@@ -1301,43 +1115,23 @@ function buildFilterControls(db){
    apply();
   };
   trigger.onchange=()=>{if(trigger.isConnected)drawFilters()};
-  const remove=document.createElement('button');
-  remove.className='icon';
-  remove.type='button';
-  remove.title='범례 삭제';
-  remove.setAttribute('aria-label',remove.title);
-  remove.innerHTML=icon('x');
-  remove.onclick=()=>deleteLegend(rule);
-  const header=document.createElement('div');
-  header.className='flex between';
-  header.append(label);
-  if(editor){
-   const edit=document.createElement('button');
-   edit.type='button';
-   edit.className='outline';
-   edit.textContent='\uC218\uC815';
-   edit.onclick=()=>editLegend(rule);
-   header.append(edit,remove);
-  }
   box.append(trigger);
   const layout=rule.layout||{w:200,h:112};
   box.resetLayout=layout;
   Object.assign(box.style,{width:layout.w+'px',height:layout.h+'px',padding:'0',border:'none',minWidth:'0',boxSizing:'border-box'});
   trigger.style.height='100%';
-  if(editor)box.oncontextmenu=e=>{useDatabase(db);legendMenu(e,rule)};
-
   box.dataset.legendName=rule.name;
   bindFilterDatabase(box,db);
   $('filters').append(box);
  }
- $('add').disabled=false;$('add').hidden=!editor;
- $('filterbar').hidden=!editor&&!filters.size&&!legendRules.length;
- if(!editor){
+ $('add').disabled=false;$('add').hidden=true;
+ $('filterbar').hidden=!filters.size&&!legendRules.length;
+ {
   const add=$('add');
   add.replaceChildren(new Option('필터 추가',''));
   heads.forEach((name,i)=>{if(!filters.has(i))add.add(new Option(name,i))})
  }
- $('filterbar').hidden=!editor&&!filters.size&&!legendRules.length;
+ $('filterbar').hidden=!filters.size&&!legendRules.length;
  $('clear').hidden=true;
  $('clear').textContent='RESET';
  $('clear').className='sub';
@@ -1468,194 +1262,6 @@ function arrangeAreaControls(container){
  }
  fitAreaControls(container);
 }
-function legendMenu(e,rule,dialog,refresh){
- e.preventDefault();e.stopPropagation();
- const menu=popup({clientX:e.clientX,clientY:e.clientY,closest:()=>dialog},'filterPopup');
- popupAction(menu,'범례 삭제',()=>{
-  menu.hidePopover();deleteLegend(rule);refresh?.();
- },'option');
-}
-function dragLegendBox(e,box,controls){
- const hover=box.onpointermove;
- if(e.button!==0)return;
- e.preventDefault();
- const rect=box.getBoundingClientRect();
- const left=e.clientX-rect.left<7,right=rect.right-e.clientX<7;
- const top=e.clientY-rect.top<7,bottom=rect.bottom-e.clientY<7;
- const x=box.offsetLeft,y=box.offsetTop,w=box.offsetWidth,h=box.offsetHeight;
- box.setPointerCapture(e.pointerId);
- box.onpointermove=event=>{
-  const dx=event.clientX-e.clientX,dy=event.clientY-e.clientY;
-  const moving=!(left||right||top||bottom);
-  const nx=left?Math.max(0,Math.min(x+w-40,x+dx)):moving?Math.max(0,Math.min(controls.clientWidth-w,x+dx)):x;
-  const ny=top?Math.max(0,Math.min(y+h-24,y+dy)):moving?Math.max(0,y+dy):y;
-  box.style.left=nx+'px';box.style.top=ny+'px';
-  box.style.width=(left?x+w-nx:right?Math.max(40,Math.min(controls.clientWidth-x,w+dx)):w)+'px';
-  box.style.height=(top?y+h-ny:bottom?Math.max(24,h+dy):h)+'px';
-  fitAreaControls(controls);
- };
- box.onlostpointercapture=()=>{box.onpointermove=hover};
-}
-function editTextArea(group){
- const style=group.textStyle||{};
- const dialog=document.createElement('dialog');
- dialog.className='areaEditor';
- dialog.innerHTML='<div class="flex areaTools"><label>크기 <input type="number" min="8" max="120" aria-label="글자 크기"></label><button aria-pressed="false"><b>B</b></button><input type="color" aria-label="글자 색상"><select aria-label="정렬"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select><button class="primary">적용</button><button>닫기</button></div><div class="areaCanvas"><div class="areaWriting" contenteditable="plaintext-only" role="textbox" aria-multiline="true"></div><div class="areaControls"></div></div>';
- document.body.append(dialog);
- const writing=dialog.querySelector('.areaWriting');
- const size=dialog.querySelector('[type=number]'),color=dialog.querySelector('[type=color]'),align=dialog.querySelector('select');
- const [bold,save,close]=dialog.querySelectorAll('button');
- writing.textContent=group.text||'';
- size.value=style.size||16;color.value=style.color||'#25334a';align.value=style.align||'left';
- bold.setAttribute('aria-pressed',String(!!style.bold));
- function preview(){
-  const settings={size:Math.max(8,Math.min(120,Number(size.value)||16)),bold:bold.getAttribute('aria-pressed')==='true',color:color.value,align:align.value};
-  Object.assign(writing.style,{fontSize:settings.size+'px',fontWeight:settings.bold?'bold':'normal',color:settings.color,textAlign:settings.align});
-  return settings;
- }
- size.oninput=color.oninput=align.onchange=preview;
- bold.onclick=()=>{bold.setAttribute('aria-pressed',String(!preview().bold));preview();writing.focus()};
- preview();
- function commit(){
-  group.text=writing.innerText;
-  group.textStyle=preview();
-  for(const item of dialog.querySelectorAll('.areaPreview')){
-   if(item.dataset.legendName){
-    const rule=databaseById(item.dataset.dbId)?.legendRules.find(r=>r.name===item.dataset.legendName);
-    if(rule)rule.layout={x:item.offsetLeft,y:item.offsetTop,w:item.offsetWidth,h:item.offsetHeight};
-    continue;
-   }
-   if(item.classList.contains('areaReset')){
-    group.resetLayout={x:item.offsetLeft,y:item.offsetTop,w:item.offsetWidth,h:item.offsetHeight};
-    continue;
-   }
-   const id=Number(item.dataset.field);
-   const bank=databaseById(item.dataset.dbId)?.filters||filters;
-   if(bank.has(id))bank.set(id,{...bank.get(id),areaPosition:{x:item.offsetLeft,y:item.offsetTop},areaSize:{w:item.offsetWidth,h:item.offsetHeight}});
-  }
-  drawFilters();apply();
- }
- function refresh(){
-  const controls=dialog.querySelector('.areaControls');
-  const canvas=dialog.querySelector('.areaCanvas');
-  const offset=canvas.scrollTop;
-  const scroll=saveAreaScroll([controls]);
-  controls.replaceChildren();
-  const tile=[...$('board').querySelectorAll('.filterGroup')].find(node=>node.dataset.groupId===String(group.id));
-  if(!tile)return;
-  for(const item of tile.querySelectorAll('.filterCard,[data-legend-name],.areaReset')){
-   const copy=item.cloneNode(true);
-   copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
-   copy.querySelectorAll('button,input,select').forEach(node=>node.disabled=true);
-   if(item.dataset.legendName){
-    const rule=databaseById(item.dataset.dbId)?.legendRules.find(r=>r.name===item.dataset.legendName);
-    copy.classList.add('areaPreview');
-    copy.resetLayout=rule.layout;
-    copy.style.cssText+=';min-width:40px;min-height:24px;resize:none;touch-action:none;cursor:move';
-    copy.onpointermove=e=>{
-     if(copy.hasPointerCapture(e.pointerId))return;
-     const rect=copy.getBoundingClientRect();
-     const horizontal=e.clientX-rect.left<7?-1:rect.right-e.clientX<7?1:0;
-     const vertical=e.clientY-rect.top<7?-1:rect.bottom-e.clientY<7?1:0;
-     copy.style.cursor=horizontal&&vertical?(horizontal===vertical?'nwse-resize':'nesw-resize'):
-      horizontal?'ew-resize':vertical?'ns-resize':'move';
-    };
-    copy.onpointerdown=e=>dragLegendBox(e,copy,controls);
-    copy.oncontextmenu=e=>{useDatabase(databaseById(item.dataset.dbId));legendMenu(e,rule,dialog,refresh)};
-   }
-   if(item.classList.contains('areaReset')){
-    copy.classList.add('areaPreview');
-    copy.resetLayout=group.resetLayout;
-    copy.oncontextmenu=e=>{
-     e.preventDefault();e.stopPropagation();
-     const menu=popup({clientX:e.clientX,clientY:e.clientY,closest:()=>dialog},'filterPopup');
-     popupAction(menu,'삭제',()=>{
-      menu.hidePopover();copy.remove();delete group.resetLayout;commit();refresh();
-     },'option');
-    };
-    copy.onpointerdown=e=>{
-     const rect=copy.getBoundingClientRect();
-     if(e.button!==0||e.clientX>rect.right-16&&e.clientY>rect.bottom-16)return;
-     e.preventDefault();copy.setPointerCapture(e.pointerId);
-     const x=e.clientX-copy.offsetLeft,y=e.clientY-copy.offsetTop;
-     copy.onpointermove=event=>{
-      copy.style.left=Math.max(0,Math.min(controls.clientWidth-copy.offsetWidth,event.clientX-x))+'px';
-      copy.style.top=Math.max(0,event.clientY-y)+'px';
-      fitAreaControls(controls);
-     };
-     copy.onpointerup=()=>{copy.onpointermove=null};
-    };
-   }
-   if(item.classList.contains('filterCard')){
-    copy.classList.add('areaPreview');
-    copy.oncontextmenu=e=>{
-     useDatabase(databaseById(item.dataset.dbId));
-     e.stopPropagation();commit();
-     useDatabase(databaseById(item.dataset.dbId));
-     item.showFilterTypes({preventDefault:()=>e.preventDefault(),clientX:e.clientX,clientY:e.clientY,closest:()=>dialog},Number(item.dataset.field),refresh);
-    };
-    copy.style.resize='none';
-    copy.style.boxSizing='border-box';
-    copy.style.minWidth='40px';
-    copy.style.minHeight='24px';
-    copy.onpointerdown=e=>dragLegendBox(e,copy,controls);
-    copy.onpointermove=e=>{
-     const r=copy.getBoundingClientRect();
-     const x=e.clientX-r.left<7?-1:r.right-e.clientX<7?1:0;
-     const y=e.clientY-r.top<7?-1:r.bottom-e.clientY<7?1:0;
-     copy.style.cursor=x&&y?(x===y?'nwse-resize':'nesw-resize'):x?'ew-resize':y?'ns-resize':'move';
-    };
-    copy.style.width=(item.offsetWidth||filters.get(Number(item.dataset.field))?.areaSize?.w||220)+'px';
-    copy.querySelectorAll('select.inlineList').forEach(list=>list.disabled=false);
-    copy.style.height=item.style.height||item.offsetHeight+'px';
-   }
-   controls.append(copy);
-  }
-  arrangeAreaControls(controls);
-  restoreAreaScroll([controls],scroll);
-  canvas.scrollTop=offset;
- }
- dialog.querySelector('.areaCanvas').oncontextmenu=e=>{
-  e.preventDefault();
-  const menu=popup({clientX:e.clientX,clientY:e.clientY,closest:()=>dialog},'filterPopup');
-  if(!group.resetLayout)popupAction(menu,'RESET 추가',()=>{
-   menu.hidePopover();commit();
-   group.resetLayout={x:0,y:Math.max(0,...[...dialog.querySelector('.areaControls').children].map(node=>node.offsetTop+node.offsetHeight+8)),w:90,h:32};
-   drawFilters();apply();refresh();
-  },'option');
-  for(const [label,action] of [['필터 추가',()=>chooseFilter(group.id)],['범례 추가',()=>editLegend(null,group.id)]]){
-   popupAction(menu,label,()=>{
-    menu.hidePopover();commit();
-    $('modal').addEventListener('close',refresh,{once:true});
-    action();
-   },'option');
-  }
- };
- save.onclick=()=>{commit();dialog.close()};
- close.onclick=()=>dialog.close();
- dialog.onclose=()=>dialog.remove();
- dialog.showModal();refresh();writing.focus();
-}
-if($('new'))$('surface').addEventListener('contextmenu',e=>{
- if(e.defaultPrevented||!e.target.closest('#board,#surface')||e.target.closest('.tile,.filterGroup,button,input,select,textarea'))return;
- e.preventDefault();
- const menu=popup(e,'filterPopup');
- for(const [label,id] of [['차트 추가','new'],['TEXT AREA 추가','newTextArea']]){
-  popupAction(menu,label,()=>{menu.hidePopover();$(id).click()},'option');
- }
-});
-if($('newTextArea'))$('newTextArea').onclick=()=>{
- const group=createFilterGroup();
- group.textArea=true;
- drawFilters();apply();
- editTextArea(group);
-};
-function createFilterGroup(){
- const group={id:Math.max(0,...filterGroups.map(g=>g.id))+1,w:Math.min(360,paperWidth),h:300,left:0,top:0};
- place(group);
- filterGroups.push(group);
- return group;
-}
 function renderFilterGroups(){
  const area=$('filters');
  for(const group of filterGroups){
@@ -1684,73 +1290,7 @@ function renderFilterGroups(){
    text.textContent=group.text||'';
    Object.assign(text.style,{fontSize:(style.size||16)+'px',color:style.color||'#25334a',fontWeight:style.bold?'bold':'normal',textAlign:style.align||'left'});
    body.append(text);
-   if(editor){
 
-    tile.oncontextmenu=e=>{
-     if(e.target.closest('.filterCard'))return;
-     e.preventDefault();
-     const menu=popup(e,'filterPopup');
-     for(const [label,action] of [['편집',()=>editTextArea(group)],['삭제',()=>tile.querySelector('[data-remove-group]').click()]]){
-      popupAction(menu,label,()=>{menu.hidePopover();action()},'option');
-     }
-    };
-   }
-  }
-  if(editor){
-   const add=document.createElement('button');
-   add.textContent='+ 필터';
-   add.onclick=()=>chooseFilter(group.id);
-   const remove=document.createElement('button');
-   remove.textContent='×';remove.title='필터 박스 삭제';
-   remove.onclick=()=>{
-    for(const db of databases){
-     for(const rule of db.legendRules)if(rule.areaId===group.id)delete rule.areaId;
-     for(const [key,value] of db.filters)if((value?.groupId??filterGroups[0].id)===group.id)db.filters.delete(key);
-    }
-    filterGroups=filterGroups.filter(g=>g!==group);
-    drawFilters();apply();
-   };
-   remove.dataset.removeGroup='';
-   if(!group.textArea)title.append(add);
-   title.append(remove);
-   const grip=document.createElement('span');
-   grip.className='filterGrip';tile.append(grip);
-   const handles=[title,grip];
-   if(group.textArea){
-    grip.remove();handles.pop();
-    for(const dir of ['n','s','e','w','ne','nw','se','sw']){
-     const edge=document.createElement('div');
-     edge.className='edge edge-'+dir;
-     edge.style.cursor=dir+'-resize';edge.dataset.dir=dir;
-     tile.append(edge);handles.push(edge);
-    }
-   }
-   for(const handle of handles){
-    handle.onpointerdown=e=>{
-     if(e.button!==0||e.target.closest('button'))return;
-     e.preventDefault();handle.setPointerCapture(e.pointerId);
-     const start={...group},x=e.clientX,y=e.clientY;
-     handle.onpointermove=event=>{
-      const dx=event.clientX-x,dy=event.clientY-y;
-      if(handle.dataset.dir){
-       const dir=handle.dataset.dir;
-       const right=start.left+start.w,bottom=start.top+start.h;
-       if(dir.includes('w'))group.left=Math.max(0,Math.min(right-1,start.left+dx));
-       if(dir.includes('n'))group.top=Math.max(0,Math.min(bottom-40,start.top+dy));
-       group.w=dir.includes('w')?right-group.left:dir.includes('e')?Math.max(1,Math.min(paperWidth-start.left,start.w+dx)):start.w;
-       group.h=dir.includes('n')?bottom-group.top:dir.includes('s')?Math.max(40,start.h+dy):start.h;
-      }else if(handle===grip){
-       group.w=Math.max(210,Math.min(paperWidth-start.left,start.w+dx));
-       group.h=Math.max(120,start.h+dy);
-      }else{
-       group.left=Math.max(0,Math.min(paperWidth-group.w,start.left+dx));
-       group.top=Math.max(0,start.top+dy);
-      }
-      layoutSize(group,tile);
-     };
-     handle.onpointerup=()=>{handle.onpointermove=null;sizePage()};
-    };
-   }
   }
   for(const node of [...area.children]){
    const db=databaseById(node.dataset.dbId)||currentDatabase;
@@ -1770,14 +1310,7 @@ function renderFilterGroups(){
     const state={...(typeof value==='string'?{any:[value]}:value),groupId:group.id};
     delete state.layout;
     bank.set(key,state);
-    if(editor&&!group.textArea&&filterGroups.length>1){
-     const move=document.createElement('select');
-     move.title='다른 필터 박스로 이동';
-     filterGroups.forEach(g=>move.add(new Option('박스 '+g.id,g.id)));
-     move.value=group.id;
-     move.onchange=()=>{bank.set(key,{...bank.get(key),groupId:Number(move.value)});drawFilters();apply()};
-     node.firstElementChild.append(move);
-    }
+
    }
    if(group.textArea&&key>=0){
     if(value?.areaSize){
@@ -2060,12 +1593,12 @@ function storeMarks(chart,selected,mode){
   db.markedRows.clear();
   for(const set of db.namedMarks.values())for(const row of set)db.markedRows.add(row);
  }
- if(editor)focusRow=null;$('tip').hidden=true;
+ $('tip').hidden=true;
  refreshMarkedCharts(new Set([name]));
 }
 function refreshMarkedCharts(changed){
  $('tip').hidden=true;
- let activeChanged=false;
+ 
  charts.forEach((chart,i)=>{
   if(!changed.has(chart.limitMark))return;
   const previous=records[i];
@@ -2077,12 +1610,9 @@ function refreshMarkedCharts(changed){
   next.tile.classList.toggle('large',large);
   next.plot.scrollTop=scrollTop;
   records[i]=next;
-  if(editor&&i===active)activeChanged=true;
+  
  });
- if(editor){
-  if(activeChanged)editor.updated();
-  else raw();
- }else showMarks();
+showMarks();
 }
 function markIndex(chart,items,rowsMode){
  const points=new Set(),groups=new Map();
@@ -2119,7 +1649,7 @@ function markMatches(chart,marks,mode='replace'){
 function clearNamedMarks(){
  const changed=new Set(databases.flatMap(db=>[...db.namedMarks.keys()]));
  clearDatabaseMarks();
- if(editor)focusRow=null;
+ 
  refreshMarkedCharts(changed);
 }
 function matchesMark(c,a,r){
@@ -2618,34 +2148,6 @@ function renderDataTable(plot,chart,input){
  fields.forEach((id,index)=>{
   const name=heads[id];
   cell(header,name);
-  if(!editor)return;
-  const heading=header.lastElementChild;
-  heading.style.position='relative';
-  const handle=document.createElement('span');
-  handle.className='tableResize';
-  handle.title='열 너비 조절';
-  handle.style.cssText='position:absolute;right:0;top:0;bottom:0;width:9px;cursor:ew-resize;touch-action:none;user-select:none';
-  handle.onpointerdown=event=>{
-   if(event.button!==0)return;
-   event.preventDefault();event.stopPropagation();
-   const before=snapshot(),start=event.clientX,initial=widths[index];
-   handle.setPointerCapture(event.pointerId);
-   handle.onpointermove=move=>{
-    widths[index]=clamp(Math.round(initial+move.clientX-start),32,3000);
-    grid.style.setProperty('--table-columns',columns());
-   };
-   handle.onpointerup=handle.onpointercancel=end=>{
-    handle.onpointermove=null;
-    if(end.type==='pointercancel'){
-     widths[index]=initial;grid.style.setProperty('--table-columns',columns());return;
-    }
-    if(widths[index]===initial)return;
-    chart.tableWidths={...chart.tableWidths,[name]:widths[index]};
-    remember(before);
-   };
-  };
-  handle.ondblclick=event=>event.stopPropagation();
-  heading.append(handle);
  });grid.append(header);
  const body=document.createElement('div');body.style.position='absolute';body.style.fontSize=(chart.bodySize||13)+'px';grid.append(body);
  function sizeRows(){
@@ -2655,44 +2157,6 @@ function renderDataTable(plot,chart,input){
   grid.style.height=(headerHeight+input.length*height)+'px';
  }
  sizeRows();
- if(editor){
-  let drag=null;
-  function boundary(event){
-   if(event.target.closest('.tableResize'))return null;
-   const row=event.target.closest('span')?.parentElement;
-   if(!row||row!==header&&row.parentElement!==body)return null;
-   const rect=row.getBoundingClientRect();
-   if(rect.bottom-event.clientY>6||event.clientY>rect.bottom)return null;
-   return row===header?'tableHeaderHeight':'tableRowHeight';
-  }
-  plot.addEventListener('pointermove',event=>{
-   if(!drag){plot.style.cursor=boundary(event)?'ns-resize':'';return}
-   if(event.pointerId!==drag.id)return;
-   const value=clamp(Math.round(drag.initial+event.clientY-drag.start),20,160);
-   if(drag.key==='tableHeaderHeight')headerHeight=value;else height=value;
-   sizeRows();paint();
-  });
-  plot.addEventListener('pointerdown',event=>{
-   const key=boundary(event);
-   if(!key||event.button!==0)return;
-   event.preventDefault();event.stopPropagation();
-   drag={key,id:event.pointerId,start:event.clientY,before:snapshot(),initial:key==='tableHeaderHeight'?headerHeight:height};
-   plot.setPointerCapture(event.pointerId);
-  },true);
-  function finish(event){
-   if(!drag||drag.id!==event.pointerId)return;
-   const {key,initial,before}=drag;
-   drag=null;plot.style.cursor='';
-   if(event.type==='pointercancel'){
-    if(key==='tableHeaderHeight')headerHeight=initial;else height=initial;
-    sizeRows();paint();return;
-   }
-   const value=key==='tableHeaderHeight'?headerHeight:height;
-   if(value!==initial){chart[key]=value;remember(before)}
-  }
-  plot.addEventListener('pointerup',finish);
-  plot.addEventListener('pointercancel',finish);
- }
  const owner=currentDatabase;
  const format=fields.map(i=>{
   const digits=chart.tableDigits?.[heads[i]],numericField=kinds[i]==='num';
@@ -2790,46 +2254,15 @@ function buildCard(s,index){
    label.title=label.textContent;
    box.append(label,body);grid.append(box);
    graph(body,panels.get(key),key);
-   if(editor&&!rowCount){
-    const handle=doc.createElement('div');
-    handle.className='panelHeightHandle';
-    handle.title='끌어서 모든 패널 높이 조절';
-    handle.onpointerdown=event=>{
-     if(event.button!==0)return;
-     event.preventDefault();
-     event.stopPropagation();
-     const before=snapshot(),start=event.clientY,height=box.offsetHeight;
-     const scroll=plot.scrollTop;
-     handle.setPointerCapture(event.pointerId);
-     handle.onpointermove=e=>{
-      grid.style.gridAutoRows=clamp(height+e.clientY-start,100,2000)+'px';
-     };
-     handle.onpointerup=()=>{
-      handle.onpointermove=null;
-      s.panelHeight=parseFloat(grid.style.gridAutoRows);
-      remember(before);
-      draw();
-      plot.scrollTop=scroll;
-     };
-     handle.onpointercancel=()=>{handle.onpointermove=null;draw();plot.scrollTop=scroll};
-    };
-    box.append(handle);
-   }
+
   }
  }
  function paintLegend(){
  if(s.hideLegend||s.tab==='cross'||s.group<0)return;
  model.gs.forEach((g,i)=>{
  let t=g===null?metric():legendLabel(displayValue(s.group,g));
- if(editor){
- let label=doc.createElement('label');label.title=t+' 색상 변경';
- label.innerHTML='<b class="swatch" style="background:'+colors[i]+'"><input aria-label="'+esc(t)+' 색상" type="color" value="'+colors[i]+'"></b>'+esc(t);
- label.querySelector('input').oninput=e=>{let v=e.target.value;s.overrides[shadeKey(s,g)]=v;colors[i]=v;label.firstChild.style.background=v;draw()};
- if(s.tab==='scatter')label.oncontextmenu=event=>scatterLegendMenu(event,s,index,g);
- legend.append(label)
- }else{
  let el=doc.createElement('span');el.innerHTML='<b class="dot" style="background:'+colors[i]+'"></b>'+esc(t);legend.append(el)
- }
+ 
  })
  }
 
@@ -3013,10 +2446,7 @@ function scatter(plot,model,key){
  svg.onpointerleave=()=>tip.hidden=true;
  {
   svg.markPanelKey=key;svg.markModel=model;svg.onclick=e=>{const p=pts[e.target.dataset.point];if(p)pickMark(index,p.r,p.g,key,clickMarkMode(e))};
-  if(editor)svg.oncontextmenu=e=>{
-   const p=pts[e.target.dataset.point];
-   if(p)editor.menu(e,index,{x:p.r,g:p.g,key})
-  }
+
  }
 }
 function pivotLayout(chart,base,models){
@@ -3146,183 +2576,7 @@ function enablePivotResize(table,chart,plot,headerCount,valueCount){
   const height=chart.rowHeights?.[section]??(section==='tbody'?chart.rowHeight:null);
   setPivotRowHeight(table,section,height);
  }
- if(!editor)return;
- const guide=document.createElement('div');
- guide.className='pivotResizeGuide';
- guide.hidden=true;
- guide.setAttribute('aria-hidden','true');
- plot.append(guide);
- let drag=null,ignoreClick=false,clickedSection=null;
- function columnBoundary(event){
-  const cell=event.target.closest('th,td');
-  if(!cell||!table.contains(cell))return null;
-  const rect=cell.getBoundingClientRect();
-  const right=Math.abs(event.clientX-rect.right)<=5;
-  if(!right&&Math.abs(event.clientX-rect.left)>5)return null;
-  const edge=right?rect.right:rect.left;
-  const column=columns.find(col=>Math.abs(col.getBoundingClientRect().right-edge)<=2);
-  return column?{column,kind:column.dataset.kind}:null;
- }
- function showColumn(hit){
-  show(null);
-  plot.classList.add('resizingColumns');
-  guide.hidden=false;
-  const rect=hit.column.getBoundingClientRect();
-  const box=plot.getBoundingClientRect();
-  guide.style.cssText='top:0;right:auto;width:2px;height:'+table.offsetHeight+'px;left:'+(rect.right-box.left+plot.scrollLeft-1)+'px';
- }
- function updateWidth(kind,value){
-  if(value==null)delete widths[kind];
-  else widths[kind]=value;
-  sizeColumns();
- }
 
- function boundary(event){
-  const row=event.target.closest('tr');
-  if(!row||!table.contains(row))return null;
-  let rect=row.getBoundingClientRect();
-  const edge=event.clientY-rect.bottom;
-  if(Math.abs(edge)>5){
-   if(Math.abs(event.clientY-rect.top)>5)return null;
-   const previous=row.previousElementSibling||row.parentElement.previousElementSibling?.lastElementChild;
-   if(!previous)return null;
-   rect=previous.getBoundingClientRect();
-   if(Math.abs(event.clientY-rect.bottom)>5)return null;
-   return previous;
-  }
-  return row;
- }
- function show(row){
-  plot.classList.remove('resizingColumns');
-  guide.style.cssText='';
-  guide.hidden=!row;
-  plot.classList.toggle('resizingRows',!!row);
-  if(!row)return;
-  const rect=row.getBoundingClientRect();
-  const box=plot.getBoundingClientRect();
-  guide.style.top=rect.bottom-box.top+plot.scrollTop-1+'px';
- }
- function update(section,height){
-  setPivotRowHeight(table,section,height);
-  const heights={...chart.rowHeights};
-  if(height==null)delete heights[section];
-  else heights[section]=height;
-  if(section==='tbody')delete chart.rowHeight;
-  if(Object.keys(heights).length)chart.rowHeights=heights;
-  else delete chart.rowHeights;
- }
- function finish(event,cancel=false){
-  if(!drag||event.pointerId!==drag.id)return;
-  const current=drag;
-  drag=null;
-  clickedSection=!cancel&&current.value===null?current.section:null;
-  if(current.column){
-   if(cancel){
-    for(const key of Object.keys(widths))delete widths[key];
-    Object.assign(widths,current.initialWidths);
-    sizeColumns();
-   }
-   else if(current.value!==null){
-    chart.columnWidths={...widths};
-    remember(current.before);
-   }
-  }else if(cancel){
-   setPivotRowHeight(table,current.section,current.original);
-  }else if(current.value!==null){
-   update(current.section,current.value);
-   remember(current.before);
-  }
-  if(table.hasPointerCapture(event.pointerId))table.releasePointerCapture(event.pointerId);
-  show(null);
-  ignoreClick=true;
-  setTimeout(()=>ignoreClick=false,0);
- }
- table.addEventListener('pointermove',event=>{
-  if(!drag){
-   const hit=columnBoundary(event);
-   if(hit)showColumn(hit);
-   else show(boundary(event));
-   return;
-  }
-  if(event.pointerId!==drag.id)return;
-  if(drag.column){
-   const delta=event.clientX-drag.start;
-   if(!delta&&drag.value===null)return;
-   const width=clamp(Math.round(drag.width+delta),40,600);
-   if(width===drag.value)return;
-   drag.value=width;
-   if(!drag.frozen){
-    Object.assign(widths,drag.initialSizes);
-    delete widths.header;
-    drag.frozen=true;
-   }
-   updateWidth(drag.kind,width);
-   showColumn(drag);
-   return;
-  }
-  const delta=event.clientY-drag.start;
-  if(!delta&&drag.value===null)return;
-  const height=clamp(Math.round(drag.height+delta),20,160);
-  if(height===drag.value)return;
-  drag.value=height;
-  setPivotRowHeight(table,drag.section,height);
-  show(drag.row);
- });
- table.addEventListener('pointerleave',()=>{if(!drag)show(null)});
- table.addEventListener('pointerdown',event=>{
-  if(event.button!==0)return;
-  clickedSection=null;
-  const hit=columnBoundary(event);
-  if(hit){
-   event.preventDefault();
-   event.stopPropagation();
-   const initialSizes={};
-   for(const col of columns){
-    const key=col.dataset.kind;
-    if(!(key in initialSizes))initialSizes[key]=Math.round(col.getBoundingClientRect().width);
-   }
-   drag={...hit,initialSizes,initialWidths:{...widths},id:event.pointerId,start:event.clientX,width:hit.column.getBoundingClientRect().width,
-    original:widths[hit.kind],section:hit.kind,value:null,before:snapshot()};
-   table.setPointerCapture(event.pointerId);
-   showColumn(hit);
-   return;
-  }
-  const row=boundary(event);
-  if(!row)return;
-  event.preventDefault();
-  event.stopPropagation();
-  const section=row.parentElement.tagName.toLowerCase();
-  const height=row.getBoundingClientRect().height;
-  drag={id:event.pointerId,row,section,start:event.clientY,height,
-   original:chart.rowHeights?.[section]??(section==='tbody'?chart.rowHeight:null),
-   value:null,before:snapshot()};
-  table.setPointerCapture(event.pointerId);
-  show(row);
- },true);
- table.addEventListener('pointerup',event=>finish(event));
- table.addEventListener('pointercancel',event=>finish(event,true));
- table.addEventListener('lostpointercapture',event=>finish(event,true));
- plot.addEventListener('click',event=>{
-  if(!ignoreClick)return;
-  event.preventDefault();event.stopImmediatePropagation();
- },true);
- table.addEventListener('dblclick',event=>{
-  if(!clickedSection)return;
-  event.preventDefault();event.stopPropagation();
-  const before=snapshot();
-  if(clickedSection.startsWith('header:')||clickedSection==='value'){
-   if(clickedSection.startsWith('header:')&&widths.header){
-    for(const col of columns)if(col.dataset.kind!=='value')widths[col.dataset.kind]??=widths.header;
-    delete widths.header;
-   }
-   updateWidth(clickedSection,null);
-   chart.columnWidths={...widths};
-  }else update(clickedSection,null);
-  clickedSection=null;
-  remember(before);
-  show(null);
- });
- plot.addEventListener('scroll',()=>{if(!drag)show(null)},{passive:true});
 }
 function pivot(){
  tile.style.setProperty('min-height','0','important');
@@ -3388,10 +2642,7 @@ function pivot(){
   enablePivotResize(table,s,plot,rr.length,cols.length);
   const body=$('plot').querySelector('tbody');
   body.onclick=e=>{let cell=e.target.closest('td[data-i]');if(cell)pickMark(index,xs[cell.dataset.i],gs[cell.dataset.j],undefined,clickMarkMode(e))};
-  if(editor)body.oncontextmenu=e=>{
-   const cell=e.target.closest('td[data-i]');
-   if(cell)editor.menu(e,index,{x:xs[cell.dataset.i],g:gs[cell.dataset.j]})
-  }
+
  }
 }
 function fittedRange(lo,hi,date=false,bar=false){
@@ -3587,19 +2838,10 @@ function graph(plot,model,key){
  svg.onpointerleave=()=>{$('tip').hidden=true;svg.lastChild.innerHTML=''};
  {
   svg.onclick=e=>{let {i,j}=position(e);pickMark(index,xs[i],gs[j],key,clickMarkMode(e))};
-  if(editor)svg.oncontextmenu=e=>{
-   if(!bar&&e.target.dataset.axis==='x')return editor.axis(e,index);
-   const mark=e.target.dataset.mark;
-   const {i,j}=position(e);
-   if(mark||(s.tab==='line'&&j>=0)){
-    const [x,g]=mark?mark.split(',').map(Number):[i,j];
-    editor.menu(e,index,{x:xs[x],g:gs[g],key})
-   }
-  }
+
  }
 }
- if(editor)editor.decorate(record,index,title);
- else enableFixedCopy(record,s);
+ enableFixedCopy(record,s);
  render();
  let lastW=plot.clientWidth,lastH=plot.clientHeight;
  {
@@ -3943,14 +3185,28 @@ function updateRecords(fresh){
  drawFilters();apply()
 }
 // Only keep the explicitly exported CSV file handle in the current browser.
-function csvLink(key,record){
+async function csvLink(key,record){
+ if(!key||location.protocol!=='file:')return null;
+ const result=await savedLink('dashboard-csv-links',key,record);
+ if(result||record||!indexedDB.databases)return result;
+ try{
+  const stores=await indexedDB.databases();
+  for(const {name} of stores){
+   if(!name?.endsWith('-local-links'))continue;
+   const old=await savedLink(name,key);
+   if(old){await savedLink('dashboard-csv-links',key,old);return old}
+  }
+ }catch{}
+ return null;
+}
+function savedLink(database,key,record){
  if(!key||location.protocol!=='file:')return Promise.resolve(null);
  return new Promise(resolve=>{
   let db,finished=false;
   const end=value=>{if(finished)return;finished=true;clearTimeout(timer);db?.close();resolve(value)};
   const timer=setTimeout(()=>end(null),2000);
   try{
-   const open=window.indexedDB.open('Plotdesk-local-links',1);
+   const open=window.indexedDB.open(database,1);
    open.onupgradeneeded=()=>open.result.createObjectStore('csv');
    open.onerror=open.onblocked=()=>end(null);
    open.onsuccess=()=>{
